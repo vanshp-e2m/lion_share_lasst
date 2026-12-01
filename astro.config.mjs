@@ -1,5 +1,6 @@
 // @ts-check
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
@@ -20,11 +21,34 @@ const redirects = Object.fromEntries(
 		.map(([from, to, code]) => [from, { destination: to, status: /** @type {301|302} */ (Number(code) || 301) }]),
 );
 
+// In `astro dev`, Astro builds its list of URLs (getStaticPaths) once at
+// startup, so a newly added post or page 404s until the server restarts.
+// When a content file is ADDED or REMOVED (edits already refresh live), signal
+// a config change — Astro's own trigger for a quick dev-server restart.
+/** @type {import('astro').AstroIntegration} */
+const reloadRoutesOnContentChange = {
+	name: 'lasst:reload-routes-on-content-change',
+	hooks: {
+		'astro:server:setup': ({ server, logger }) => {
+			const config = fileURLToPath(import.meta.url);
+			const content = fileURLToPath(new URL('./src/content/', import.meta.url));
+			/** @param {string} file */
+			const onContent = (file) => {
+				if (!file.startsWith(content)) return;
+				logger.info(`content file added/removed (${file.slice(content.length)}) — reloading routes`);
+				server.watcher.emit('change', config);
+			};
+			server.watcher.on('add', onContent);
+			server.watcher.on('unlink', onContent);
+		},
+	},
+};
+
 export default defineConfig({
 	site: 'https://lasst.org',
 	// 'ignore' (not 'always'): Keystatic's API calls have no trailing slash.
 	trailingSlash: 'ignore',
 	redirects,
-	integrations: [react(), sitemap(), ...(isDev ? [keystatic()] : [])],
+	integrations: [react(), sitemap(), reloadRoutesOnContentChange, ...(isDev ? [keystatic()] : [])],
 	devToolbar: { enabled: false },
 });
