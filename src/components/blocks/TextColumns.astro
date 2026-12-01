@@ -1,0 +1,28 @@
+---
+// Port of roar/inc/blocks/fet-text/fet-text.php ("Feature Text")
+import Button from '../Button.astro';
+import type { BlockOf } from '../../lib/content';
+import { cx, highlight, markdoc, rowCols, sectionId } from '../../lib/render';
+
+interface Props { block: BlockOf<'textColumns'> }
+const { block: b } = Astro.props;
+const L = b.layout;
+const Tag = (b.headingLevel || 'h2') as 'h2';
+---
+<section id={sectionId(b.anchor, 'text')} class={cx('ftText', L.sectionClass)}>
+	<div class={cx(L.container, L.containerClass)}>
+		{b.heading && <Tag class="ftHead" set:html={highlight(b.heading)} />}
+		{b.columns.length > 0 && (
+			<div class={cx('row', L.rowClass, rowCols(b.perRow))}>
+				{b.columns.map((col) => (
+					<div class={cx('col', col.columnClass)}>
+						<div class="colWrap">
+							<Fragment set:html={markdoc(col.text)} />
+							<Button button={col.button} />
+						</div>
+					</div>
+				))}
+			</div>
+		)}
+	</div>
+</section>

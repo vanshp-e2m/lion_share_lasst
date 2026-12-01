@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+# WordPress export: raw DB content incl. emails — regenerate with scripts/export
+.wp-export/
+.env
+.DS_Store
+# DEV Command plugin state (local only)
+.dev-report/

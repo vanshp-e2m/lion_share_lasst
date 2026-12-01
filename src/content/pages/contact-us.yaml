@@ -1,0 +1,64 @@
+title: Contact Us
+path: /contact-us/
+template: builder
+hideTitle: false
+header: _solid
+blog:
+  subheading: ""
+  heading: ""
+  text: ""
+  perPage: 8
+  perRow:
+    mobile: "1"
+    tablet: ""
+    laptop: ""
+    desktop: ""
+  backgroundImage:
+    src: null
+    alt: ""
+blocks:
+  - discriminant: contactForm
+    value:
+      anchor: ""
+      heading: Contact us
+      subheading: Our friendly team would love to hear from you. Please do not send any confidential information via this form.
+      image:
+        src: /uploads/cms/contact-us/2024-11-Image-1-550x750.jpg
+        alt: ""
+      formAction: ""
+      submitLabel: Send message
+      layout:
+        sectionClass: contact-wrapper first-hero-section
+        container: container-fluid
+        containerClass: ""
+        rowClass: flex-row-reverse align-items-center
+  - discriminant: textColumns
+    value:
+      anchor: ""
+      heading: ""
+      headingLevel: h1
+      columns:
+        - text: In compliance with Department of Labor regulations, our company maintains Public Access Files for H-1B, H-1B1, and E-3 employees. These files are available for inspection by any interested party upon request. Please contact [info@lasst.org](mailto:info@lasst.org).
+          button:
+            label: ""
+            url: ""
+            newTab: false
+            style: btn-primary
+            size: btn-normal
+            icon: ""
+            iconSvg: ""
+          columnClass: ""
+      perRow:
+        mobile: "1"
+        tablet: "1"
+        laptop: "1"
+        desktop: "1"
+      layout:
+        sectionClass: ""
+        container: container
+        containerClass: ""
+        rowClass: ""
+seo:
+  title: ""
+  description: Contact LASST to learn more about our work, ask questions, connect with our team, or get information about AI safety and technology policy.
+  noindex: false

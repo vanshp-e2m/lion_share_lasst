@@ -1,0 +1,31 @@
+---
+// Maps each block type in a page's `blocks:` list to its component.
+// Adding a block = add it to src/keystatic/blocks.ts + a component + one line here.
+import Hero from './blocks/Hero.astro';
+import TextColumns from './blocks/TextColumns.astro';
+import Features from './blocks/Features.astro';
+import Team from './blocks/Team.astro';
+import Cards from './blocks/Cards.astro';
+import Cta from './blocks/Cta.astro';
+import LatestPosts from './blocks/LatestPosts.astro';
+import ContactForm from './blocks/ContactForm.astro';
+import General from './blocks/General.astro';
+import type { Block } from '../lib/content';
+
+interface Props { blocks: readonly Block[] }
+const { blocks } = Astro.props;
+---
+{blocks.map((block) => {
+	switch (block.discriminant) {
+		case 'hero': return <Hero block={block.value} />;
+		case 'textColumns': return <TextColumns block={block.value} />;
+		case 'features': return <Features block={block.value} />;
+		case 'team': return <Team block={block.value} />;
+		case 'cards': return <Cards block={block.value} />;
+		case 'cta': return <Cta block={block.value} />;
+		case 'latestPosts': return <LatestPosts block={block.value} />;
+		case 'contactForm': return <ContactForm block={block.value} />;
+		case 'general': return <General block={block.value} />;
+		case 'html': return <Fragment set:html={block.value.code} />;
+	}
+})}

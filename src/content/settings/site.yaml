@@ -1,0 +1,83 @@
+siteName: LASST
+tagline: ""
+logo:
+  src: /uploads/cms/2025-12-Full-Name-Logo-scaled-e1790317199475.png
+  alt: LASST
+mobileMenuLogo:
+  src: /uploads/cms/2026-09-LASST_Logo_RGB_Master-1-1.png
+  alt: LASST
+footerLogo:
+  src: /uploads/cms/2025-12-Full-Name-Logo-scaled-e1790317199475.png
+  alt: LASST
+primaryMenu:
+  - item:
+      label: What We Do
+      url: /what-we-do/
+      newTab: false
+    children:
+      - label: What We Do
+        url: /what-we-do/
+        newTab: false
+      - label: Open Records Requests
+        url: /foia/
+        newTab: false
+      - label: Legal Defense Fund
+        url: /ai-safety-whistleblower-legal-defense-fund/
+        newTab: false
+  - item:
+      label: Who We Are
+      url: /who-we-are/
+      newTab: false
+    children: []
+  - item:
+      label: Support
+      url: /support/
+      newTab: false
+    children: []
+  - item:
+      label: Blog
+      url: https://lasstorg.substack.com/
+      newTab: true
+    children: []
+  - item:
+      label: Contact Us
+      url: /contact-us/
+      newTab: false
+    children: []
+  - item:
+      label: Legal Defense Fund
+      url: /ai-safety-whistleblower-legal-defense-fund/
+      newTab: false
+    children: []
+footerMenu:
+  - label: What We Do
+    url: /what-we-do/
+    newTab: false
+  - label: Who We Are
+    url: /who-we-are/
+    newTab: false
+  - label: Support
+    url: /support/
+    newTab: false
+  - label: Blog
+    url: https://lasstorg.substack.com/
+    newTab: true
+  - label: Contact Us
+    url: /contact-us/
+    newTab: false
+  - label: Legal Defense Fund
+    url: /ai-safety-whistleblower-legal-defense-fund/
+    newTab: false
+legalMenu:
+  - label: Terms
+    url: /terms-and-conditions/
+    newTab: false
+  - label: Cookies
+    url: /cookies/
+    newTab: false
+  - label: Privacy Policy
+    url: /privacy-policy/
+    newTab: false
+copyright: |-
+  © {year} Legal Advocates for Safe Science and Technology. All rights reserved.
+  Legal Advocates for Safe Science and Technology (LASST) is registered with the IRS as a 501(c)(3) nonprofit, with EIN 99-1345705. All donations are tax-deductible to the extent allowed by law.

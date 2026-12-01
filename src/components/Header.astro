@@ -1,0 +1,80 @@
+---
+// Port of ROAR header "type 1" (inc/headers/theme-headers.php): desktop navbar,
+// mobile bar + slide-in menu, and the search overlay.
+import type { Settings } from '../lib/content';
+
+interface Props { settings: Settings; headerClass: string }
+const { settings: s, headerClass } = Astro.props;
+type Link = { label: string; url: string; newTab: boolean };
+const a = (l: Link) => ({ href: l.url, target: l.newTab ? '_blank' : undefined, rel: l.newTab ? 'noopener' : undefined });
+---
+<div class={`_headType1 ${headerClass}`}>
+	<nav class="navbar navbar-expand-lg">
+		<div class="container">
+			<a href="/">{s.logo.src && <img src={s.logo.src} alt={s.logo.alt || s.siteName} />}</a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="navbarSupportedContent">
+				<ul class="navbar-nav ms-auto">
+					{s.primaryMenu.map(({ item, children }) => (
+						<li class={`menu-item${children.length ? ' menu-item-has-children' : ''}`}>
+							<a {...a(item)}>{item.label}</a>
+							{children.length > 0 && (
+								<>
+									<span class="submenu-toggle" aria-expanded="false"></span>
+									<ul class="sub-menu">{children.map((c) => <li class="menu-item"><a {...a(c)}>{c.label}</a></li>)}</ul>
+								</>
+							)}
+						</li>
+					))}
+				</ul>
+			</div>
+		</div>
+	</nav>
+	<div class="_mobileNav">
+		<div class="__logo"><a href="/">{s.logo.src && <img src={s.logo.src} alt={s.logo.alt || s.siteName} />}</a></div>
+		<div class="_searchBurger">
+			<div class="__burger">
+				<a href="javascript:void(0);" aria-label="Open menu">
+					<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M4.5 18H25.5M4.5 9H31.5M4.5 27H31.5" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+				</a>
+			</div>
+		</div>
+	</div>
+	<div class="_mobileNavHolder">
+		<div class="_logoCross">
+			<div class="_lgo"><a href="/">{s.mobileMenuLogo.src && <img src={s.mobileMenuLogo.src} alt={s.mobileMenuLogo.alt || s.siteName} />}</a></div>
+			<div class="_icon"><i class="bi bi-x-lg"></i></div>
+		</div>
+		<div class="_primary">
+			<ul>
+				{s.primaryMenu.map(({ item, children }) => (
+					<li class={`menu-item${children.length ? ' menu-item-has-children' : ''}`}>
+						<a {...a(item)}>{item.label}</a>
+						{children.length > 0 && (
+							<>
+								<span class="submenu-toggle" aria-expanded="false"></span>
+								<ul class="sub-menu">{children.map((c) => <li class="menu-item"><a {...a(c)}>{c.label}</a></li>)}</ul>
+							</>
+						)}
+					</li>
+				))}
+			</ul>
+		</div>
+	</div>
+</div>
+<div class="_searchOverlay" style="display: none;">
+	<div class="_close"><i class="bi bi-x-lg"></i></div>
+	<div class="container">
+		<div class="_holder">
+			<div class="_logo"><a href="/">{s.logo.src && <img src={s.logo.src} alt={s.logo.alt || s.siteName} />}</a></div>
+			<div class="_sForm">
+				<form action="/search/" method="get">
+					<input type="text" name="q" value="" placeholder="Search here.." />
+					<button type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,47 @@
+---
+// Port of roar/inc/blocks/heroes/flexible-content.php
+import HeroContent from './HeroContent.astro';
+import type { BlockOf } from '../../lib/content';
+import { cx, sectionId } from '../../lib/render';
+
+interface Props { block: BlockOf<'hero'> }
+const { block: b } = Astro.props;
+const m = b.media;
+const hasMedia = m.position !== 'none' && !!(m.image.src || m.videoUrl || m.videoEmbed);
+const position = hasMedia ? m.position : '';
+const type = m.type || 'image';
+const isVideo = hasMedia && type === 'video';
+const media = !hasMedia
+	? ''
+	: isVideo
+		? m.videoEmbed || `<video width="320" height="240" muted autoplay><source src="${m.videoUrl}" type="video/mp4"></video>`
+		: `<img src="${m.image.src}" alt="${m.image.alt ?? ''}" />`;
+const sideBySide = hasMedia && (position === 'left' || position === 'right');
+const bgClass = position === 'background' || position === 'parallax' ? 'homeHeroBg' : '';
+const posClass = '_' + (position + type).replace(/[^a-zA-Z0-9]/g, '');
+const parallaxStyle = hasMedia && !isVideo && position === 'parallax' ? `background: url('${m.image.src}') no-repeat center fixed;` : undefined;
+const showBgMedia = hasMedia && (position === 'background' || (position === 'parallax' && isVideo));
+---
+<section id={sectionId(b.anchor, 'hero')} class={cx('test', posClass, b.design.join(' '), 'position-relative', bgClass)} style={parallaxStyle}>
+	{showBgMedia && (
+		<div class="backgroundMedia position-absolute z-2 h-100 left-0 top-0 w-100">
+			{m.overlay && <div class={cx('_overlayBg', m.overlay)}></div>}
+			{isVideo ? <Fragment set:html={media} /> : <img src={m.image.src} alt={m.image.alt ?? ''} class="object-position-center object-fit-cover h-100 w-100" />}
+		</div>
+	)}
+	<div class={cx(b.width, 'z-3 position-relative')}>
+		{sideBySide ? (
+			<div class="row">
+				{position === 'left' && <div class="col-6 _leftCol" set:html={media} />}
+				<div class="col-6 _contentColumn"><HeroContent content={b.content} /></div>
+				{position === 'right' && <div class="col-6 _rightCol" set:html={media} />}
+			</div>
+		) : (
+			<>
+				{position === 'top' && <Fragment set:html={media} />}
+				<HeroContent content={b.content} />
+				{position === 'bottom' && <Fragment set:html={media} />}
+			</>
+		)}
+	</div>
+</section>

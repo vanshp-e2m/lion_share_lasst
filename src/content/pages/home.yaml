@@ -1,0 +1,127 @@
+title: Home
+path: /
+template: builder
+hideTitle: false
+header: _solid
+blog:
+  subheading: ""
+  heading: ""
+  text: ""
+  perPage: 8
+  perRow:
+    mobile: "1"
+    tablet: ""
+    laptop: ""
+    desktop: ""
+  backgroundImage:
+    src: null
+    alt: ""
+blocks:
+  - discriminant: hero
+    value:
+      anchor: ""
+      design:
+        - home-hero
+      width: container
+      content:
+        - discriminant: heading
+          value:
+            level: h1
+            text: |-
+              Enhancing Safety in Science and Technology Through 
+              *Legal Advocacy*
+        - discriminant: paragraph
+          value:
+            text: Legal Advocates for Safe Science and Technology is dedicated to using legal advocacy to make advances in science and technology safer for people and the planet. Join us in shaping a safer future.
+        - discriminant: buttons
+          value:
+            buttons:
+              - label: Learn More
+                url: /what-we-d/
+                newTab: false
+                style: btn-primary
+                size: btn-normal
+                icon: ""
+                iconSvg: ""
+      media:
+        position: right
+        type: image
+        image:
+          src: /uploads/cms/home/2024-09-lasst-home-hero@2x-Photoroom.png
+          alt: ""
+        videoUrl: ""
+        videoEmbed: ""
+        overlay: ""
+  - discriminant: hero
+    value:
+      anchor: ""
+      design:
+        - side-by-side
+      width: container-fluid
+      content:
+        - discriminant: heading
+          value:
+            level: h1
+            text: Who We Are
+        - discriminant: paragraph
+          value:
+            text: LASST is dedicated to ensuring that advances in science and technology benefit society without compromising on safety. Our mission is to use legal advocacy to mitigate the risks associated with cutting-edge technologies, doing what we can to ensure they are developed and deployed responsibly.
+      media:
+        position: left
+        type: image
+        image:
+          src: /uploads/cms/home/2024-09-lasst-home-img01@2x-1.jpg
+          alt: ""
+        videoUrl: ""
+        videoEmbed: ""
+        overlay: ""
+  - discriminant: hero
+    value:
+      anchor: ""
+      design:
+        - side-by-side
+      width: container-fluid
+      content:
+        - discriminant: heading
+          value:
+            level: h1
+            text: What We Do
+        - discriminant: list
+          value:
+            text: |-
+              -   Research: We research ways legal advocacy can make advances in science and technology safer for people and the planet.
+              -   Inform: We empower legal professionals with the knowledge and tools they need to contribute to a safer future.
+              -   Advocate: We advocate in courts and policy-making institutions to promote safe and responsible science and technology.
+      media:
+        position: right
+        type: image
+        image:
+          src: /uploads/cms/home/2024-09-lasst-home-img02@2x.jpg
+          alt: ""
+        videoUrl: ""
+        videoEmbed: ""
+        overlay: ""
+  - discriminant: latestPosts
+    value:
+      anchor: ""
+      caption: ""
+      heading: Latest News
+      text: Stay informed with our latest updates on legal advocacy in science and technology.
+      button:
+        label: View all posts
+        url: https://lasstorg.substack.com/
+        newTab: true
+        style: btn-primary
+        size: btn-normal
+        icon: ""
+        iconSvg: ""
+      count: 1
+      perRow:
+        mobile: "1"
+        tablet: "1"
+        laptop: "1"
+        desktop: "1"
+seo:
+  title: LASST - Advancing Safe Science and Technology Through Legal Advocacy
+  description: Legal Advocates for Safe Science and Technology leverages legal advocacy to make advances in science and technology safer for people and the planet. Join us in shaping a safer future.
+  noindex: false

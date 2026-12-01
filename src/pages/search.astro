@@ -1,0 +1,30 @@
+---
+// Site search, powered by Pagefind (an index built from the static pages
+// after `astro build`; no server needed). Not available in `npm run dev`.
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Search - LASST" noindex>
+	<section class="__page first-hero-section">
+		<div class="container">
+			<div class="content-inner">
+				<h1>Search</h1>
+				<link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+				<div id="search"></div>
+				<p id="search-unavailable" hidden>Search works on the built site (<code>npm run build && npm run preview</code>), not in dev mode.</p>
+			</div>
+		</div>
+	</section>
+	<script is:inline>
+		(function () {
+			const s = document.createElement('script');
+			s.src = '/pagefind/pagefind-ui.js';
+			s.onload = function () {
+				const ui = new PagefindUI({ element: '#search', showSubResults: true });
+				const q = new URLSearchParams(location.search).get('q');
+				if (q) ui.triggerSearch(q);
+			};
+			s.onerror = function () { document.getElementById('search-unavailable').hidden = false; };
+			document.head.appendChild(s);
+		})();
+	</script>
+</Layout>

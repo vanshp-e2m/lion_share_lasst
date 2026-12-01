@@ -1,0 +1,23 @@
+title: Blog
+path: /blog/
+template: blog
+hideTitle: false
+header: _transparent
+blog:
+  subheading: ""
+  heading: Blog
+  text: Welcome to the LASST Blog! Expect to find our research here, along with smaller, bite-sized reflections on how the legal world is grappling with advances in science and technology.
+  perPage: 4
+  perRow:
+    mobile: "1"
+    tablet: "1"
+    laptop: "1"
+    desktop: "1"
+  backgroundImage:
+    src: /uploads/cms/blog/2024-09-lasst-blog-hero@2x-1400x395.jpg
+    alt: ""
+blocks: []
+seo:
+  title: ""
+  description: ""
+  noindex: false

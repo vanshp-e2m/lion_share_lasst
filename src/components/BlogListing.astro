@@ -1,0 +1,50 @@
+---
+// Port of roar/tmp-blog.php (header + post grid + pagination)
+import PostCard from './PostCard.astro';
+import type { Page, Post } from '../lib/content';
+import { cx, rowCols } from '../lib/render';
+
+interface Props { page: Page; posts: Post[]; pageNum: number; totalPages: number }
+const { page, posts, pageNum, totalPages } = Astro.props;
+const b = page.blog;
+const base = page.path.endsWith('/') ? page.path : page.path + '/';
+const href = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
+---
+<section class="_archive">
+	<div class="_upperBlog">
+		{b.backgroundImage.src && <div class="_bgOverlay"><img src={b.backgroundImage.src} alt={b.backgroundImage.alt ?? ''} /></div>}
+		<div class="container z-3">
+			{b.subheading && <h5 set:html={b.subheading} />}
+			{b.heading && <h1 set:html={b.heading} />}
+			{b.text && <p set:html={b.text} />}
+			<div class="_form">
+				<form action="/search/" method="get">
+					<input type="text" name="q" value="" placeholder="Search here.." />
+					<button type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+				</form>
+			</div>
+		</div>
+	</div>
+	<div class="container">
+		<div class="_blogHolder">
+			{posts.length > 0 ? (
+				<>
+					<div class={cx('row', rowCols(b.perRow))}>{posts.map((p) => <PostCard post={p} />)}</div>
+					{totalPages > 1 && (
+						<div class="_pagination">
+							{pageNum > 1 && <div class="nav-previous"><a href={href(pageNum - 1)}><span>Prev</span></a></div>}
+							<ul class="page-numbers">
+								{Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+									<li>{n === pageNum ? <span aria-current="page" class="page-numbers current">{n}</span> : <a class="page-numbers" href={href(n)}>{n}</a>}</li>
+								))}
+							</ul>
+							{pageNum < totalPages && <div class="nav-next"><a href={href(pageNum + 1)}><span>Next</span></a></div>}
+						</div>
+					)}
+				</>
+			) : (
+				<div class="alert alert-secondary" role="alert">No posts found here!</div>
+			)}
+		</div>
+	</div>
+</section>

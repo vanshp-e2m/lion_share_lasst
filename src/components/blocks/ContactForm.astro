@@ -1,0 +1,46 @@
+---
+// Port of roar/inc/blocks/contact-form/contact-form.php.
+// The Gravity Forms form (#2) is reproduced as static markup — exactly what
+// WordPress rendered, with GF's Orbital-theme CSS — so it looks identical.
+// It posts to the "Form endpoint" set in the editor (e.g. Formspree), using
+// the field names first_name, last_name, email, subject, message, privacy.
+import type { BlockOf } from '../../lib/content';
+import { cx, sectionId } from '../../lib/render';
+import formMarkup from '../forms/gravity-contact.html?raw';
+
+interface Props { block: BlockOf<'contactForm'> }
+const { block: b } = Astro.props;
+const L = b.layout;
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/</g, '&lt;');
+const form = formMarkup
+	.replace('__FORM_ACTION__', esc(b.formAction || ''))
+	.replace('__SUBMIT_LABEL__', esc(b.submitLabel || 'Send message'))
+	.replace("<form ", b.formAction ? '<form ' : '<form data-no-endpoint ');
+---
+<link rel="stylesheet" href="/theme/css/gravity-forms-theme-reset.min.css" />
+<link rel="stylesheet" href="/theme/css/gravity-forms-theme-foundation.min.css" />
+<link rel="stylesheet" href="/theme/css/gravity-forms-theme-framework.min.css" />
+<link rel="stylesheet" href="/theme/css/gravity-forms-orbital-theme.min.css" />
+<section id={sectionId(b.anchor, 'contact')} class={cx('contactForm', L.sectionClass)}>
+	<div class={cx(L.container, L.containerClass)}>
+		<div class={cx('row', L.rowClass)}>
+			{b.image.src && <div class="col imgCol"><img src={b.image.src} alt={b.image.alt ?? ''} /></div>}
+			<div class="col formCol">
+				<div class="_formWrapper">
+					{b.heading && <h1 set:html={b.heading} />}
+					{b.subheading && <h5 set:html={b.subheading} />}
+					<div class="_form" set:html={form} />
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<script>
+	// Without an endpoint the form can't send anything — say so instead of failing silently.
+	document.querySelectorAll<HTMLFormElement>('form[data-no-endpoint]').forEach((f) =>
+		f.addEventListener('submit', (e) => {
+			e.preventDefault();
+			alert('This form is not connected yet. Set "Form endpoint" on the Contact form block in the editor.');
+		}),
+	);
+</script>

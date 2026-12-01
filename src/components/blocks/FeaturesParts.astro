@@ -1,0 +1,39 @@
+---
+// The two halves of a Feature boxes block: the intro and the grid of boxes.
+import Button from '../Button.astro';
+import type { BlockOf } from '../../lib/content';
+import { cx, rowCols } from '../../lib/render';
+
+interface Props { block: BlockOf<'features'>; part: 'intro' | 'grid' }
+const { block: b, part } = Astro.props;
+const i = b.intro;
+---
+{part === 'intro' && i.show && i.heading && (
+	<div class="featureBlock">
+		{(i.icon || i.iconSvg) && <div class="_icon">{i.iconSvg ? <Fragment set:html={i.iconSvg} /> : <i class={`bi bi-${i.icon}`}></i>}</div>}
+		{i.caption && <h5 set:html={i.caption} />}
+		<h2 set:html={i.heading} />
+		{i.text && <p set:html={i.text} />}
+		<Button button={i.button} />
+	</div>
+)}
+{part === 'grid' && b.items.length > 0 && (
+	<div class={cx('row', rowCols(b.perRow))}>
+		{b.items.map((x) => (
+			<div class={cx('col', x.iconPosition === 'left' && 'd-flex align-items-start')}>
+				<div class="_ftWrapper">
+					{(x.icon || x.iconSvg) && (
+						<div class={cx('_icon', x.iconPosition === 'left' && 'd-inline-flex align-items-center justify-content-center')}>
+							{x.iconSvg ? <Fragment set:html={x.iconSvg} /> : <i class={`bi bi-${x.icon}`}></i>}
+						</div>
+					)}
+					<div class="_content">
+						{x.heading && <h2 set:html={x.heading} />}
+						{x.text && <p set:html={x.text} />}
+						<Button button={x.button} />
+					</div>
+				</div>
+			</div>
+		))}
+	</div>
+)}

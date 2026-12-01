@@ -1,0 +1,35 @@
+---
+// Port of roar/single.php
+import type { Post } from '../lib/content';
+import { markdoc } from '../lib/render';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const content = markdoc(await post.content());
+const url = new URL(post.url, Astro.site).href;
+const enc = encodeURIComponent;
+---
+<div class="single-blog-header-wrapper">
+	<div class="container">
+		<div class="single-blog-header-inner">
+			<div class="blog-header">
+				<h1 class="title">{post.title}</h1>
+				<div class="excerpt">{post.excerpt}</div>
+			</div>
+			{post.image.src && <div class="featured-img-holder"><img src={post.image.src} alt={post.image.alt ?? ''} /></div>}
+		</div>
+	</div>
+</div>
+<div class="single-content-wrapper">
+	<div class="container">
+		<div class="single-blog-content-holder" set:html={content} />
+		<div class="blog-footer">
+			<div class="share-holder">
+				<a href={post.url}><i class="bi bi-copy"></i>Copy link</a>
+				<a href={`https://twitter.com/intent/tweet?url=${enc(url)}&text=${enc(post.title)}`} target="_blank" aria-label="Share on X"><i class="bi bi-twitter"></i></a>
+				<a href={`https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`} target="_blank" aria-label="Share on Facebook"><i class="bi bi-facebook"></i></a>
+				<a href={`https://www.linkedin.com/shareArticle?mini=true&url=${enc(url)}&title=${enc(post.title)}`} target="_blank" aria-label="Share on LinkedIn"><i class="bi bi-linkedin"></i></a>
+			</div>
+		</div>
+	</div>
+</div>

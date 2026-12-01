@@ -1,0 +1,39 @@
+---
+// Port of roar/inc/blocks/cta/cta.php (buttons variant)
+import Button from '../Button.astro';
+import type { BlockOf } from '../../lib/content';
+import { cx, sectionId } from '../../lib/render';
+
+interface Props { block: BlockOf<'cta'> }
+const { block: b } = Astro.props;
+const L = b.layout;
+const buttons = b.buttons.filter((x) => x.label && x.url);
+---
+<section id={sectionId(b.anchor, 'cta')} class={L.sectionClass || undefined}>
+	<div class={cx(L.container || 'container', L.containerClass)}>
+		<div class="ctaWrap">
+			<div class={cx('row', L.rowClass)}>
+				{b.image.src && (
+					<div class={cx('col', L.imageClass)}>
+						<div class="_image"><img src={b.image.src} alt={b.image.alt ?? ''} loading="lazy" /></div>
+					</div>
+				)}
+				<div class={cx('col', L.textClass)}>
+					<div class="_content">
+						{b.heading && <h1 set:html={b.heading} />}
+						{b.text && <p set:html={b.text} />}
+					</div>
+				</div>
+				{buttons.length > 0 && (
+					<div class={cx('col', L.actionClass)}>
+						<div class="_action">
+							<div class="contentButtons">
+								{buttons.map((x, n) => <Button button={x} class={n < buttons.length - 1 ? 'me-2' : ''} />)}
+							</div>
+						</div>
+					</div>
+				)}
+			</div>
+		</div>
+	</div>
+</section>

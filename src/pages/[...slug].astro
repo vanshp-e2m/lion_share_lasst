@@ -1,0 +1,71 @@
+---
+// Every page and blog post is generated from src/content at build time.
+//   pages  → their `path` (e.g. /who-we-are/), blog listings also get /page/N/
+//   posts  → /YYYY/MM/DD/slug/ (same URLs as WordPress)
+import Layout from '../layouts/Layout.astro';
+import BlockRenderer from '../components/BlockRenderer.astro';
+import BlogListing from '../components/BlogListing.astro';
+import PostArticle from '../components/PostArticle.astro';
+import { getPages, getPosts, getSettings, type Page, type Post } from '../lib/content';
+
+export async function getStaticPaths() {
+	const [pages, posts] = await Promise.all([getPages(), getPosts()]);
+	const toSlug = (path: string) => path.replace(/^\/+|\/+$/g, '') || undefined;
+	const paths = [];
+	for (const { entry: page } of pages) {
+		if (page.template === 'blog') {
+			const perPage = Math.max(1, page.blog.perPage || 8);
+			const totalPages = Math.max(1, Math.ceil(posts.length / perPage));
+			for (let n = 1; n <= totalPages; n++) {
+				const slug = toSlug(n === 1 ? page.path : `${page.path.replace(/\/?$/, '/')}page/${n}/`);
+				paths.push({ params: { slug }, props: { kind: 'blog' as const, page, posts: posts.slice((n - 1) * perPage, n * perPage), pageNum: n, totalPages } });
+			}
+		} else {
+			paths.push({ params: { slug: toSlug(page.path) }, props: { kind: 'page' as const, page } });
+		}
+	}
+	for (const post of posts) paths.push({ params: { slug: toSlug(post.url) }, props: { kind: 'post' as const, post } });
+	return paths;
+}
+
+type Props =
+	| { kind: 'page'; page: Page }
+	| { kind: 'blog'; page: Page; posts: Post[]; pageNum: number; totalPages: number }
+	| { kind: 'post'; post: Post };
+
+const props = Astro.props as Props;
+const settings = await getSettings();
+const seo = props.kind === 'post' ? props.post.seo : props.page.seo;
+const name = props.kind === 'post' ? props.post.title : props.page.title;
+const isHome = props.kind === 'page' && props.page.path === '/';
+const title = seo.title || (isHome ? settings.siteName : `${name} - ${settings.siteName}`);
+const description = seo.description || (props.kind === 'post' ? props.post.excerpt : '') || undefined;
+const header = props.kind === 'post' ? '_solid' : props.page.header;
+// Same body classes WordPress/ROAR output — the theme CSS targets some of them.
+const WP_TEMPLATE = { builder: 'page-template page-template-template-builder page-template-template-builder-php', blog: 'page-template page-template-tmp-blog page-template-tmp-blog-php', default: 'page-template-default' } as const;
+const lastSegment = (p: string) => p.replace(/\/+$/, '').split('/').pop() || '';
+const bodyClass =
+	props.kind === 'post'
+		? `single single-post wp-singular ${props.post.slug}`
+		: `${isHome ? 'home ' : ''}wp-singular ${WP_TEMPLATE[props.page.template]} page ${isHome ? '' : lastSegment(props.page.path)}`;
+---
+<Layout title={title} description={description} noindex={seo.noindex} header={header} bodyClass={bodyClass}>
+	{props.kind === 'post' && <PostArticle post={props.post} />}
+	{props.kind === 'blog' && (
+		<>
+			<BlogListing page={props.page} posts={props.posts} pageNum={props.pageNum} totalPages={props.totalPages} />
+			<BlockRenderer blocks={props.page.blocks} />
+		</>
+	)}
+	{props.kind === 'page' && props.page.template === 'builder' && <BlockRenderer blocks={props.page.blocks} />}
+	{props.kind === 'page' && props.page.template === 'default' && (
+		<section class="__page first-hero-section">
+			<div class="container">
+				<div class="content-inner">
+					{!props.page.hideTitle && <h1>{props.page.title}</h1>}
+					<BlockRenderer blocks={props.page.blocks} />
+				</div>
+			</div>
+		</section>
+	)}
+</Layout>

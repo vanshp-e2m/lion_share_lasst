@@ -1,0 +1,197 @@
+title: The Intercept v. DOD AI Contracts FOIA
+path: /transparency/dod-ai-contracts/
+template: builder
+hideTitle: false
+header: _solid
+blog:
+  subheading: ""
+  heading: ""
+  text: ""
+  perPage: 8
+  perRow:
+    mobile: "1"
+    tablet: ""
+    laptop: ""
+    desktop: ""
+  backgroundImage:
+    src: null
+    alt: ""
+blocks:
+  - discriminant: features
+    value:
+      anchor: ""
+      design: get-involved
+      intro:
+        show: true
+        position: Top
+        caption: ""
+        heading: Department of Defense AI Contracts
+        text: |-
+          In March-May 2026, LASST submitted Freedom of Information Act (FOIA) requests to the Department of Defense on behalf of The Intercept and reporter Sam Biddle, seeking the Pentagon’s contracts with the country’s leading AI companies: OpenAI, Google, Anthropic, SpaceX (xAI), NVIDIA, Reflection AI, Microsoft, Amazon Web Services, and Oracle. We also sought communications related to those agreements.  <br><br>
+
+          The public has a clear interest in knowing how the Pentagon is spending taxpayer money on AI, and on what terms. <br><br>
+
+          The Department of Defense missed its deadline to respond.  As such, in April 2026, we filed a complaint in the U.S. District Court for the Southern District of New York, asking a federal judge to force the Pentagon to produce the requested contracts on an expedited basis. We filed an amended complaint in July 2026. Litigation is pending.
+        icon: ""
+        iconSvg: ""
+        button:
+          label: ""
+          url: ""
+          newTab: false
+          style: btn-primary
+          size: btn-normal
+          icon: ""
+          iconSvg: ""
+      items: []
+      perRow:
+        mobile: "1"
+        tablet: "1"
+        laptop: "2"
+        desktop: "3"
+      layout:
+        sectionClass: ""
+        containerClass: ""
+        leftColumnClass: ""
+        rightColumnClass: ""
+  - discriminant: textColumns
+    value:
+      anchor: privacy
+      heading: ""
+      headingLevel: h1
+      columns:
+        - text: |-
+            _**Update: October 19, 2026**_
+
+             On September 30, we received our second document production, which contained contracts with OpenAI, Google, and Reflection AI. Notable findings include:
+
+            -   The Pentagon produced what they claim is its actual, executed Mod3 OTA with OpenAI, after [purportedly providing](https://theintercept.com/2026/09/08/pentagon-openai-military-contract/) a draft version in its August 5 production.
+            -   OpenAI’s latest OTA modification, its Mod5 OTA, effective April 24, 2026, contains a provision for “Testing, Evaluation, and Refinement of GPT-Gov Models.” Though the relevant text is redacted here, in the mistakenly produced Mod3 OTA, this task described the tested models as those with “minimal refusal rates.”
+            -   OpenAI’s Mod5 OTA includes the usage limitations on domestic surveillance and independent autonomous killing OpenAI announced in its March 2, 2026 [blog post](https://openai.com/index/our-agreement-with-the-department-of-war/) update:
+
+            ![](/uploads/files/2026-10-Picture2.png)
+
+            _From Mod5 - 0001 - Prototype Agreement Version 3.0_
+
+            -   The Reflection AI agreement is not an OTA, but a short, 1.5-page MOU. The MOU explicitly provides that the DoD is entitled to use Reflection’s technology for all lawful uses.
+
+            ![](/uploads/files/2026-10-Picture3.png)
+
+            _From DOW MOU - Reflection AI_
+          button:
+            label: ""
+            url: ""
+            newTab: false
+            style: btn-primary
+            size: btn-normal
+            icon: ""
+            iconSvg: ""
+          columnClass: ""
+        - text: |-
+            **KEY DOCUMENTS:**
+
+            -   [OpenAI — Modification P00005 (Apr. 24, 2026)](https://drive.google.com/file/d/1Cw3fCwQQOQ1FIQH3QbifAr9FlbYp7L_T/view?usp=sharing)
+                -   This agreement covers the deployment of OpenAI models on IL5 and classified DoD networks. It is the most recent OpenAI OTA produced to us.
+
+            -   [xAI — Modification P00002 (Dec. 18, 2025)](/uploads/files/2026-08-dod-xai-mod2-20251218.pdf)
+                -   This agreement covers the deployment of xAI models on IL5 and classified DoD networks.
+            -   [Google — Modification P00004 (Mar. 24, 2026)](/uploads/files/2026-08-dod-google-mod4-20260324.pdf)
+                -   This agreement does not appear to cover deployment of Gemini models on DoD networks. A month after this agreement was executed, Google announced that it had executed an agreement to deploy its models on DoD networks.
+            -   [Anthropic — Base Award (July 14, 2025)](/uploads/files/2026-08-dod-anthropic-baseaward-20250714.pdf)
+                -   This agreement covers prototyping work for the Pentagon.
+            -   [Reflection AI — Memorandum of Understanding (Apr. 22, 2026)](https://drive.google.com/file/d/1sIF_f9K3ojPeb24Koj2o2mLnj-aOfwff/view?usp=sharing)
+                -   This agreement “sets out a shared understanding” between DoD and Reflection AI about the terms under which Reflection AI’s technology will be provided to DoD.
+
+             
+
+            All produced documents can be found in this [Google drive folder](https://drive.google.com/drive/folders/1kTw0uaI17ZfQh_a4DL95RKZkDQMm21tp?usp=drive_link).
+
+            **FILINGS:** 
+
+            -   [Request 26-F-1693 (Mar. 5, 2026)](/uploads/files/2026-08-lasst-dod-foia-frontieraiprototyping-20260305.pdf)
+            -   [Request 26-F-1701 (Mar. 5, 2026)](/uploads/files/2026-08-lasst-dod-foia-deploymentcontracts-20260305.pdf)
+            -   [Request 26-F-2350 (May 20, 2026)](/uploads/files/2026-08-lasst-dod-foia-deploymentcontracts-20260520.pdf)
+            -   [Amended Complaint (July 9, 2026)](/uploads/files/2026-08-lasst-dod-foia-amendedcomplaint-20260709.pdf)
+            -   [Original Complaint (Apr. 20, 2026)](/uploads/files/2026-08-lasst-dod-foia-originalcomplaint-20260421.pdf)
+
+            **Press:**
+
+            -   The Intercept, September 9, 2026\
+                [AI Giants Work Hand-in-Hand With the Pentagon, Contracts Reveal](https://theintercept.com/2026/09/08/military-ai-weapons-contracts-openai-anthropic-google/)
+            -   The Intercept, September 9, 2026\
+                [The Pentagon Asked OpenAI for Artificial Intelligence Designed to Rarely Say No](https://theintercept.com/2026/09/08/pentagon-openai-military-contract/)
+          button:
+            label: ""
+            url: ""
+            newTab: false
+            style: btn-primary
+            size: btn-normal
+            icon: ""
+            iconSvg: ""
+          columnClass: key-points-col
+      perRow:
+        mobile: "1"
+        tablet: "1"
+        laptop: "2"
+        desktop: "2"
+      layout:
+        sectionClass: feature-cols-blue ai-contracts
+        container: container
+        containerClass: ""
+        rowClass: ""
+  - discriminant: textColumns
+    value:
+      anchor: ""
+      heading: ""
+      headingLevel: h1
+      columns:
+        - text: |-
+            **_Update: September 8, 2026_** 
+
+            In August 2026, we received our first document production, which contained contracts with OpenAI, Google, Anthropic, and SpaceX. Notable findings include:  
+
+            -   The Pentagon produced to us an agreement with OpenAI that includes a task for testing and evaluating models described as designed for national security use cases with “minimal refusal rates.” But after The Intercept contacted OpenAI about the document, the Pentagon claimed to us that the agreement in question was never signed. We are in discussions with the Pentagon about the nature of the document produced to us, and what the final executed version states.
+
+            ![](/uploads/files/2026-08-lasst-1.png)
+
+            _From Mod3 - Prototype Agreement OpenAI\_P00003_
+
+            -   xAI appears to have been the first AI company to have signed an agreement with DoD to deploy its models on DoD networks, including classified networks. They signed their agreement on December 18, 2025.
+            -   OpenAI’s [provision](https://lasstorg.substack.com/p/openais-dod-contract-does-not-protect) purporting to restrict DoD from using its technology for domestic mass surveillance and autonomous killing is not found in the most recent agreements produced for xAI and Google. A fully redacted provision in OpenAI’s contract matches OpenAI’s description of the provision.
+            -   OpenAI agreed to embed some of its engineers with the DoD to help them use its AI systems, including at command headquarters and in the field. Among the contracts we received in this batch, this provision is unique to OpenAI.
+
+            ![](/uploads/files/2026-08-lasst-1-1.png)
+
+            _From Mod4 - Prototype Agreement OpenAI\_P00004_
+          button:
+            label: ""
+            url: ""
+            newTab: false
+            style: btn-primary
+            size: btn-normal
+            icon: ""
+            iconSvg: ""
+          columnClass: ""
+        - text: ""
+          button:
+            label: ""
+            url: ""
+            newTab: false
+            style: btn-primary
+            size: btn-normal
+            icon: ""
+            iconSvg: ""
+          columnClass: key-points-col
+      perRow:
+        mobile: "1"
+        tablet: "1"
+        laptop: "2"
+        desktop: "2"
+      layout:
+        sectionClass: feature-cols-blue ai-contracts
+        container: container
+        containerClass: ""
+        rowClass: g-5
+seo:
+  title: ""
+  description: LASST's FOIA litigation seeking disclosure of Department of Defense contracts with OpenAI, Anthropic, Google, xAI, and other AI companies.
+  noindex: true

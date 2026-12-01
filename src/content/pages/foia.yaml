@@ -1,0 +1,180 @@
+title: Open Records Requests
+path: /foia/
+template: builder
+hideTitle: false
+header: _solid
+blog:
+  subheading: ""
+  heading: ""
+  text: ""
+  perPage: 8
+  perRow:
+    mobile: "1"
+    tablet: ""
+    laptop: ""
+    desktop: ""
+  backgroundImage:
+    src: null
+    alt: ""
+blocks:
+  - discriminant: hero
+    value:
+      anchor: ""
+      design:
+        - about-hero
+      width: container
+      content:
+        - discriminant: heading
+          value:
+            level: h1
+            text: Open Records Requests
+        - discriminant: paragraph
+          value:
+            text: ""
+      media:
+        position: background
+        type: image
+        image:
+          src: /uploads/cms/foia/2024-11-Hero-header-section-1400x650.png
+          alt: ""
+        videoUrl: ""
+        videoEmbed: ""
+        overlay: _darkOL
+  - discriminant: textColumns
+    value:
+      anchor: ""
+      heading: ""
+      headingLevel: h1
+      columns:
+        - text: |-
+            ## Department of Defense AI Contracts
+
+            In March-May 2026, LASST submitted FOIA requests to the Department of Defense on behalf of The Intercept and reporter Sam Biddle, seeking the Pentagon’s contracts with the country’s leading AI companies: OpenAI, Google, Anthropic, SpaceX (xAI), NVIDIA, Reflection AI, Microsoft, Amazon Web Services, and Oracle, and communications about those contracts. The public has a clear interest in knowing how the Pentagon is spending taxpayer money on AI, and on what terms.
+          button:
+            label: ""
+            url: ""
+            newTab: false
+            style: btn-primary
+            size: btn-normal
+            icon: ""
+            iconSvg: ""
+          columnClass: ""
+        - text: |-
+            ## Requests and results:
+
+            -   [The Intercept v. DOD AI Contracts FOIA](/transparency/dod-ai-contracts/)
+          button:
+            label: ""
+            url: ""
+            newTab: false
+            style: btn-primary
+            size: btn-normal
+            icon: ""
+            iconSvg: ""
+          columnClass: ""
+      perRow:
+        mobile: "1"
+        tablet: "1"
+        laptop: "2"
+        desktop: "2"
+      layout:
+        sectionClass: feature-cols-white
+        container: container
+        containerClass: ""
+        rowClass: ""
+  - discriminant: textColumns
+    value:
+      anchor: privacy
+      heading: ""
+      headingLevel: h1
+      columns:
+        - text: |-
+            ## AI Chip 15% Export Fee Public Document Requests
+
+            On August 11, 2025, President Donald Trump announced the US government’s plan allowing NVIDIA and AMD to sell certain AI chips to China, but requiring them to pay the U.S. government a 15% fee on those sales.
+
+            LASST submitted FOIA requests concerning the Trump Administration’s reasons for this policy because this policy directly affects who can access advanced AI chips, how the U.S. regulates AI exports, and the global safety and security risks tied to frontier compute. It signals how the US government is approaching AI oversight and shapes the incentives of major chipmakers, which are core issues for AI governance and safety.
+          button:
+            label: ""
+            url: ""
+            newTab: false
+            style: btn-primary
+            size: btn-normal
+            icon: ""
+            iconSvg: ""
+          columnClass: ""
+        - text: |-
+            ## Requests and results:
+
+            -   [Request to Office of the Inspector General (OIG)](/uploads/files/2026-01-OIG-FOIA.pdf)
+                -   [Response](/uploads/files/2026-01-2025_09_25-OIG-Response-Letter_SIGNED.pdf "https://drive.google.com/file/d/1ejepx7ucv4zbdwpijcyr5jmobjsxb6v9/view?usp=sharing"): no records in response to FOIA request
+            -   [Request to Office of Legal Counsel](/uploads/files/2026-01-2024_09_02-Office-of-Legal-Counsel-FOIA-request.pdf)
+            -   [Request to Office of Management and Budget](/uploads/files/2026-01-2025_09_02-OMB-FOIA-request.pdf)
+            -   [Request to Office of Privacy, Transparency, and Records](/uploads/files/2026-01-2025_09_24-OPTR-FOIA-acknowledgement-PUBLIC.pdf)
+            -   [Request to US Trade Representative](/uploads/files/2026-01-2025_09_02-USTR-FOIA-request.pdf)
+          button:
+            label: ""
+            url: ""
+            newTab: false
+            style: btn-primary
+            size: btn-normal
+            icon: ""
+            iconSvg: ""
+          columnClass: ""
+      perRow:
+        mobile: "1"
+        tablet: "1"
+        laptop: "2"
+        desktop: "2"
+      layout:
+        sectionClass: feature-cols-blue first-section
+        container: container
+        containerClass: ""
+        rowClass: ""
+  - discriminant: textColumns
+    value:
+      anchor: how-help
+      heading: ""
+      headingLevel: h1
+      columns:
+        - text: |-
+            ## David Sacks SGE Public Document Request
+
+            Venture capitalist David Sacks has been serving as an advisor to President Trump on AI issues under a “special government employee” designation since the beginning of the Trump administration while holding significant tech investments himself. SGE’s are meant to work 130 days or fewer in a 365-day period. LASST submitted FOIA requests for time sheets and other documentation to determine whether Sacks is complying with this 130-day limit.
+          button:
+            label: ""
+            url: ""
+            newTab: false
+            style: btn-primary
+            size: btn-normal
+            icon: ""
+            iconSvg: ""
+          columnClass: ""
+        - text: |-
+            ## Requests and results:
+
+            -   [Request to Office of Science and Technology Policy](/uploads/files/2026-01-2025-08-08-Draft-David-Sacks-FOIA-Request-1.pdf)
+                -   [Response](/uploads/files/2026-01-2025.9.9-25-204_Final-Letter_Request-re-D-Sacks_ex-.pdf): no records in response to FOIA request
+          button:
+            label: ""
+            url: ""
+            newTab: false
+            style: btn-primary
+            size: btn-normal
+            icon: ""
+            iconSvg: ""
+          columnClass: ""
+      perRow:
+        mobile: "1"
+        tablet: "1"
+        laptop: "2"
+        desktop: "2"
+      layout:
+        sectionClass: feature-cols-white
+        container: container
+        containerClass: ""
+        rowClass: ""
+seo:
+  title: ""
+  description: Explore LASST’s FOIA and public records requests seeking government documents on AI, technology, transparency, and safety.
+  noindex: false

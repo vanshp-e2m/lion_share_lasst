@@ -1,0 +1,139 @@
+title: Documents
+path: /documents/
+template: builder
+hideTitle: false
+header: _solid
+blog:
+  subheading: ""
+  heading: ""
+  text: ""
+  perPage: 8
+  perRow:
+    mobile: "1"
+    tablet: ""
+    laptop: ""
+    desktop: ""
+  backgroundImage:
+    src: null
+    alt: ""
+blocks:
+  - discriminant: hero
+    value:
+      anchor: ""
+      design:
+        - what-we-do-hero
+        - documents-hero
+      width: container
+      content:
+        - discriminant: heading
+          value:
+            level: h1
+            text: FOIA Requests
+        - discriminant: paragraph
+          value:
+            text: Join us in advancing safe science and technology through legal advocacy.
+        - discriminant: buttons
+          value:
+            buttons:
+              - label: Get in Touch
+                url: /contact-us/
+                newTab: false
+                style: btn-primary
+                size: btn-normal
+                icon: ""
+                iconSvg: ""
+      media:
+        position: background
+        type: image
+        image:
+          src: /uploads/cms/documents/2024-11-Section-1-1400x850.png
+          alt: ""
+        videoUrl: ""
+        videoEmbed: ""
+        overlay: _darkOL
+  - discriminant: features
+    value:
+      anchor: get-involved
+      design: get-involved
+      intro:
+        show: true
+        position: Top
+        caption: ""
+        heading: ""
+        text: ""
+        icon: ""
+        iconSvg: ""
+        button:
+          label: ""
+          url: ""
+          newTab: false
+          style: btn-primary
+          size: btn-normal
+          icon: ""
+          iconSvg: ""
+      items:
+        - icon: ""
+          iconSvg: |-
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M38 0H10C4.47715 0 0 4.47715 0 10V38C0 43.5228 4.47715 48 10 48H38C43.5228 48 48 43.5228 48 38V10C48 4.47715 43.5228 0 38 0Z" fill="#123490"/>
+            <path d="M25.5416 13.0833L18.25 13.0833C17.6974 13.0833 17.1675 13.3027 16.7768 13.6934C16.3861 14.0841 16.1666 14.6141 16.1666 15.1666L16.1666 31.8333C16.1666 32.3858 16.3861 32.9157 16.7768 33.3064C17.1675 33.6971 17.6974 33.9166 18.25 33.9166H30.75C31.3025 33.9166 31.8324 33.6971 32.2231 33.3064C32.6138 32.9157 32.8333 32.3858 32.8333 31.8333V20.3749M25.5416 13.0833L32.8333 20.3749M25.5416 13.0833V20.3749L32.8333 20.3749" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          iconPosition: top
+          heading: Nam cursus odio vel
+          text: justo tristique, eget semper lorem hendrerit. Nullam vitae dolor vulputate consequat tortor nec, viverra purus.
+          button:
+            label: Download Document
+            url: "#"
+            newTab: false
+            style: btn-link
+            size: btn-normal
+            icon: download
+            iconSvg: ""
+        - icon: ""
+          iconSvg: |-
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M38 0H10C4.47715 0 0 4.47715 0 10V38C0 43.5228 4.47715 48 10 48H38C43.5228 48 48 43.5228 48 38V10C48 4.47715 43.5228 0 38 0Z" fill="#123490"/>
+            <path d="M25.5416 13.0833L18.25 13.0833C17.6974 13.0833 17.1675 13.3027 16.7768 13.6934C16.3861 14.0841 16.1666 14.6141 16.1666 15.1666L16.1666 31.8333C16.1666 32.3858 16.3861 32.9157 16.7768 33.3064C17.1675 33.6971 17.6974 33.9166 18.25 33.9166H30.75C31.3025 33.9166 31.8324 33.6971 32.2231 33.3064C32.6138 32.9157 32.8333 32.3858 32.8333 31.8333V20.3749M25.5416 13.0833L32.8333 20.3749M25.5416 13.0833V20.3749L32.8333 20.3749" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          iconPosition: top
+          heading: Fusce et molestie quam, vitae imperdiet
+          text: Quisque nulla sapien, convallis sit amet maximus ac, placerat eget lorem. Sed pretium id augue id pharetra. Maecenas vulputate orci ac facilisis
+          button:
+            label: Download Information
+            url: "#"
+            newTab: false
+            style: btn-link
+            size: btn-normal
+            icon: download
+            iconSvg: ""
+        - icon: ""
+          iconSvg: |-
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M38 0H10C4.47715 0 0 4.47715 0 10V38C0 43.5228 4.47715 48 10 48H38C43.5228 48 48 43.5228 48 38V10C48 4.47715 43.5228 0 38 0Z" fill="#123490"/>
+            <path d="M25.5416 13.0833L18.25 13.0833C17.6974 13.0833 17.1675 13.3027 16.7768 13.6934C16.3861 14.0841 16.1666 14.6141 16.1666 15.1666L16.1666 31.8333C16.1666 32.3858 16.3861 32.9157 16.7768 33.3064C17.1675 33.6971 17.6974 33.9166 18.25 33.9166H30.75C31.3025 33.9166 31.8324 33.6971 32.2231 33.3064C32.6138 32.9157 32.8333 32.3858 32.8333 31.8333V20.3749M25.5416 13.0833L32.8333 20.3749M25.5416 13.0833V20.3749L32.8333 20.3749" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          iconPosition: top
+          heading: Sed ultricies, sem vitae porta sodales
+          text: Duis risus nisi, ullamcorper vel consectetur vitae, posuere nec tellus. Cras eget pulvinar ante.
+          button:
+            label: Download PDF
+            url: "#"
+            newTab: false
+            style: btn-link
+            size: btn-normal
+            icon: download
+            iconSvg: ""
+      perRow:
+        mobile: "1"
+        tablet: "1"
+        laptop: "1"
+        desktop: "3"
+      layout:
+        sectionClass: ""
+        containerClass: ""
+        leftColumnClass: ""
+        rightColumnClass: ""
+seo:
+  title: ""
+  description: ""
+  noindex: false

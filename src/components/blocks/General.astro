@@ -1,0 +1,40 @@
+---
+// Port of roar/inc/blocks/general/general.php (long-form text + downloads)
+import type { BlockOf } from '../../lib/content';
+import { markdoc, sectionId } from '../../lib/render';
+
+interface Props { block: BlockOf<'general'> }
+const { block: b } = Astro.props;
+---
+<section id={sectionId(b.anchor, 'general')} class="generalTemplate">
+	<div class="container">
+		<div class="_inner">
+			{b.sections.map((g) => (
+				<div class="__txt">
+					{g.heading && <h1 set:html={g.heading} />}
+					{g.subheading && <h3 set:html={g.subheading} />}
+					<Fragment set:html={markdoc(g.body)} />
+					{g.links.length > 0 && (
+						<div class="_btns">
+							{g.links.filter((l) => l.label && l.url).map((l) => (
+								<a href={l.url} class="btn btn-link" target={l.newTab ? '_blank' : '_self'}>
+									{l.label} {l.icon && <i class={`bi bi-${l.icon}`}></i>}
+								</a>
+							))}
+						</div>
+					)}
+					{g.resourcesHeading && <h3 set:html={g.resourcesHeading} />}
+					{g.resources.length > 0 && (
+						<div class="_resources">
+							<ul>
+								{g.resources.filter((r) => r.file).map((r) => (
+									<li><a href={r.file} target="_blank"><i class="bi bi-file-earmark"></i> {r.label}</a></li>
+								))}
+							</ul>
+						</div>
+					)}
+				</div>
+			))}
+		</div>
+	</div>
+</section>

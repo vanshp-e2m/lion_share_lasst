@@ -1,0 +1,87 @@
+---
+// Port of roar/inc/blocks/cards/cards.php (detailed cards open a popup; the
+// popup open/close behaviour comes from ROAR's theme.min.js)
+import Button from '../Button.astro';
+import type { BlockOf } from '../../lib/content';
+import { getSettings } from '../../lib/content';
+import { cx, hasMarkdoc, markdoc, rowCols, sectionId } from '../../lib/render';
+
+interface Props { block: BlockOf<'cards'> }
+const { block: b } = Astro.props;
+const L = b.layout;
+const t = b.intro;
+const settings = await getSettings();
+const popupLogo = settings.mobileMenuLogo;
+const mediaHtml = (c: (typeof b.cards)[number], cls: string) => {
+	if (c.videoEmbed) return c.videoEmbed;
+	if (c.videoUrl) return `<video width="320" height="240" muted autoplay><source src="${c.videoUrl}" type="video/mp4"></video>`;
+	return c.image.src ? `<img src="${c.image.src}" alt="${c.image.alt ?? ''}" class="${cls}" loading="lazy" />` : '';
+};
+---
+<section id={sectionId(b.anchor, 'cards')} class={cx('cardSection', L.sectionClass)}>
+	{t.show && (
+		<div class="_cartTop">
+			<div class={cx(L.container, L.containerClass)}>
+				{t.caption && <h5 set:html={t.caption} />}
+				{t.heading && <h1 set:html={t.heading} />}
+				<div class={cx('row', t.rowClass)}>
+					{hasMarkdoc(t.column1) && <div class="col" set:html={markdoc(t.column1)} />}
+					{hasMarkdoc(t.column2) && <div class="col" set:html={markdoc(t.column2)} />}
+				</div>
+			</div>
+		</div>
+	)}
+	<div class={cx(L.container, L.containerClass)}>
+		<div class={cx('row', L.rowClass, rowCols(b.perRow))}>
+			{b.cards.map((c) => {
+				const H = (c.headingLevel || 'h3') as 'h3';
+				const media = mediaHtml(c, '');
+				return (
+					<div class="col">
+						<div class="card">
+							{c.style === 'Detailed' ? (
+								<div class="_detailed">
+									<div class="_mediaWrap">{media && <div class="_media" set:html={media} />}</div>
+									<div class="_txtWrap">
+										{c.heading && <H set:html={c.heading} />}
+										{c.text && <p set:html={c.text} />}
+										<Button button={c.button} />
+									</div>
+								</div>
+							) : c.link.url ? (
+								<a href={c.link.url} target={c.link.newTab ? '_blank' : '_self'}>
+									{media && <div class="_image" set:html={media} />}
+									{c.heading && <H set:html={c.heading} />}
+								</a>
+							) : (
+								<>
+									{media && <div class="_image" set:html={media} />}
+									{c.heading && <H set:html={c.heading} />}
+								</>
+							)}
+						</div>
+						{c.style === 'Detailed' && (
+							<div class="_popUp _globalPopup" style="display: none;" id={c.popup.id}>
+								<div class="_close">
+									<svg width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<rect width="54" height="54" rx="27" fill="white"></rect>
+										<path d="M34.5 19.5L19.5 34.5M19.5 19.5L34.5 34.5" stroke="#123490" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+									</svg>
+								</div>
+								<div class="_popupBody">
+									<div class="_inner">
+										<div class="textColumn">
+											{popupLogo.src && <img src={popupLogo.src} alt={popupLogo.alt ?? ''} class="service-logo" />}
+											<h1 class="_title">{c.popup.heading}</h1>
+											<div class="_text" set:html={markdoc(c.popup.body)} />
+										</div>
+									</div>
+								</div>
+							</div>
+						)}
+					</div>
+				);
+			})}
+		</div>
+	</div>
+</section>

@@ -1,0 +1,41 @@
+---
+// Port of roar/inc/blocks/blog/blog.php
+import Button from '../Button.astro';
+import PostCard from '../PostCard.astro';
+import type { BlockOf } from '../../lib/content';
+import { getPosts } from '../../lib/content';
+import { cx, rowCols, sectionId } from '../../lib/render';
+
+interface Props { block: BlockOf<'latestPosts'> }
+const { block: b } = Astro.props;
+const posts = (await getPosts()).slice(0, b.count || 2);
+const hasIntro = !!b.heading;
+---
+{posts.length > 0 && (
+	<section id={sectionId(b.anchor, 'latest')} class="latestBlog">
+		<div class="container">
+			<div class="row">
+				{hasIntro && (
+					<div class="col col-4">
+						<div class="_txt">
+							{b.caption && <p class="caption" set:html={b.caption} />}
+							<h1 set:html={b.heading} />
+							{b.text && <p set:html={b.text} />}
+							<Button button={b.button} />
+						</div>
+					</div>
+				)}
+				<div class={`col col-${hasIntro ? 8 : 12}`}>
+					<div class="_blogHolder">
+						<div class={cx('row', rowCols(b.perRow))}>
+							{posts.map((p) => <PostCard post={p} />)}
+						</div>
+						{b.button.label && b.button.url && (
+							<div class="_mobButton"><Button button={b.button} /></div>
+						)}
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+)}

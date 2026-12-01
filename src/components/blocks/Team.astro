@@ -1,0 +1,37 @@
+---
+// Port of roar/inc/blocks/team/team.php (people come from the Team collection)
+import type { BlockOf } from '../../lib/content';
+import { getTeam } from '../../lib/content';
+import { cx, markdoc, rowCols, sectionId } from '../../lib/render';
+
+interface Props { block: BlockOf<'team'> }
+const { block: b } = Astro.props;
+const L = b.layout;
+const all = await getTeam();
+let people = b.source === 'pick' ? b.people.map((slug) => all.find((p) => p.slug === slug)).filter((p) => !!p) : all.filter((p) => p.group === b.group);
+if (b.limit && b.limit > 0) people = people.slice(0, b.limit);
+---
+{people.length > 0 && (
+	<section id={sectionId(b.anchor, 'team')} class={cx('_teamMembers', L.sectionClass)}>
+		<div class={cx(L.container, L.containerClass)}>
+			<div class="_headertxt">
+				{b.heading && <h1 set:html={b.heading} />}
+				{b.text && <p set:html={b.text} />}
+			</div>
+			<div class={cx('row', L.rowClass, rowCols(b.perRow))}>
+				{people.map((p) => (
+					<div class="col">
+						<div class="team-member">
+							{p.photo.src && <div class="_img"><img src={p.photo.src} alt={p.photo.alt || p.name} loading="lazy" /></div>}
+							<div class="_txt">
+								<h5>{p.name}</h5>
+								{p.role && <div class="designation">{p.role}</div>}
+								<div class="info" set:html={markdoc(p.bio)} />
+							</div>
+						</div>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+)}

@@ -1,0 +1,123 @@
+title: Support
+path: /support/
+template: builder
+hideTitle: false
+header: _solid
+blog:
+  subheading: ""
+  heading: ""
+  text: ""
+  perPage: 8
+  perRow:
+    mobile: "1"
+    tablet: ""
+    laptop: ""
+    desktop: ""
+  backgroundImage:
+    src: null
+    alt: ""
+blocks:
+  - discriminant: features
+    value:
+      anchor: get-involved
+      design: get-involved
+      intro:
+        show: true
+        position: Top
+        caption: ""
+        heading: Help Us Out
+        text: Help us make advances in science and technology safer through legal advocacy.
+        icon: ""
+        iconSvg: ""
+        button:
+          label: ""
+          url: ""
+          newTab: false
+          style: btn-primary
+          size: btn-normal
+          icon: ""
+          iconSvg: ""
+      items:
+        - icon: ""
+          iconSvg: |-
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="48" height="48" rx="10" fill="#123490"/>
+            <path d="M34 18C34 16.9 33.1 16 32 16H16C14.9 16 14 16.9 14 18M34 18V30C34 31.1 33.1 32 32 32H16C14.9 32 14 31.1 14 30V18M34 18L24 25L14 18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          iconPosition: top
+          heading: Volunteer opportunities
+          text: Are you a legal professional interested in leveraging your skills to help make advances in science and technology safer for people and the planet? Get in touch.
+          button:
+            label: info@lasst.org
+            url: mailto:info@lasst.org
+            newTab: false
+            style: btn-link
+            size: btn-normal
+            icon: ""
+            iconSvg: ""
+        - icon: ""
+          iconSvg: |-
+            <svg width="49" height="48" viewBox="0 0 49 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0.333252" width="48" height="48" rx="10" fill="#123490"/>
+            <path d="M33.3333 23.5C33.3367 24.8199 33.0283 26.1219 32.4333 27.3C31.7277 28.7118 30.643 29.8992 29.3007 30.7293C27.9584 31.5594 26.4115 31.9994 24.8333 32C23.5134 32.0035 22.2114 31.6951 21.0333 31.1L15.3333 33L17.2333 27.3C16.6382 26.1219 16.3298 24.8199 16.3333 23.5C16.3339 21.9218 16.7739 20.3749 17.604 19.0326C18.4341 17.6903 19.6215 16.6056 21.0333 15.9C22.2114 15.305 23.5134 14.9966 24.8333 15H25.3333C27.4176 15.115 29.3863 15.9948 30.8624 17.4709C32.3385 18.947 33.2183 20.9157 33.3333 23V23.5Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          iconPosition: top
+          heading: GCR mitigation organization partnerships
+          text: Are you part of an organization focused on global catastrophic risk mitigation and curious about how legal advocacy could help you pursue your theory of change? We’d love to help.
+          button:
+            label: info@lasst.org
+            url: mailto:info@lasst.org
+            newTab: false
+            style: btn-link
+            size: btn-normal
+            icon: ""
+            iconSvg: ""
+        - icon: ""
+          iconSvg: |-
+            <svg width="49" height="48" viewBox="0 0 49 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0.666504" width="48" height="48" rx="10" fill="#123490"/>
+            <path d="M33.6665 22C33.6665 29 24.6665 35 24.6665 35C24.6665 35 15.6665 29 15.6665 22C15.6665 19.6131 16.6147 17.3239 18.3025 15.636C19.9904 13.9482 22.2796 13 24.6665 13C27.0535 13 29.3426 13.9482 31.0305 15.636C32.7183 17.3239 33.6665 19.6131 33.6665 22Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24.6665 25C26.3234 25 27.6665 23.6569 27.6665 22C27.6665 20.3431 26.3234 19 24.6665 19C23.0096 19 21.6665 20.3431 21.6665 22C21.6665 23.6569 23.0096 25 24.6665 25Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          iconPosition: top
+          heading: Law firm partnerships
+          text: Are you a pro bono coordinator for a law firm looking to expand your firm’s pro bono portfolio? We’d love to discuss how your firm can leverage its resources to help mitigate global catastrophic risks.
+          button:
+            label: info@lasst.org
+            url: mailto:info@lasst.org
+            newTab: false
+            style: btn-link
+            size: btn-normal
+            icon: ""
+            iconSvg: ""
+        - icon: ""
+          iconSvg: |-
+            <svg width="49" height="48" viewBox="0 0 49 48" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-width="1.5" stroke="#fff">
+            <rect x="0.333252" width="48" height="48" rx="10" fill="#123490"/>
+              <path transform="translate(12, 12)" stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+          iconPosition: top
+          heading: Donate
+          text: Are you looking to support work that makes AI and science safer for people and the planet?  Your donation to LASST helps us pursue high-impact action in the courts, defend AI whistleblowers, and advocate for stronger governance and oversight. Every gift helps strengthen accountability and safety in one of the most consequential technologies of all time. Your contribution is fully tax-deductible to the extent allowed by law.
+          button:
+            label: Donate
+            url: https://www.every.org/lasst?require_share_info=true&suggestedAmounts=25%2C50%2C100%2C200%2C500&theme_color=001740&utm_campaign=donate-link#/donate
+            newTab: true
+            style: btn-primary
+            size: btn-normal
+            icon: ""
+            iconSvg: ""
+      perRow:
+        mobile: "1"
+        tablet: "1"
+        laptop: "1"
+        desktop: "3"
+      layout:
+        sectionClass: ""
+        containerClass: ""
+        leftColumnClass: ""
+        rightColumnClass: ""
+seo:
+  title: ""
+  description: Support LASST’s work advancing AI safety, responsible technology, government transparency, and public accountability through research and advocacy.
+  noindex: false

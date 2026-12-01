@@ -1,0 +1,25 @@
+---
+// The text column of a Hero (headings, paragraphs, lists, icons, buttons).
+import Button from '../Button.astro';
+import type { BlockOf } from '../../lib/content';
+import { highlight, markdoc } from '../../lib/render';
+
+interface Props { content: BlockOf<'hero'>['content'] }
+const { content } = Astro.props;
+// Hero lists highlight their bold lead-ins with <span> (ROAR CSS: ._uList span).
+const listHtml = (v: Parameters<typeof markdoc>[0]) => markdoc(v).replace(/<(\/?)strong>/g, '<$1span>');
+---
+<div class="colInner">
+	{content.map((row) => {
+		if (row.discriminant === 'heading') {
+			const Tag = row.value.level as 'h1';
+			return <Tag set:html={highlight(row.value.text)} />;
+		}
+		if (row.discriminant === 'paragraph') return <p set:html={row.value.text} />;
+		if (row.discriminant === 'list') return <div class="_uList" set:html={listHtml(row.value.text)} />;
+		if (row.discriminant === 'icon') return row.value.icon && <div class="_icon"><i class={`bi bi-${row.value.icon}`}></i></div>;
+		if (row.discriminant === 'buttons')
+			return row.value.buttons.length > 0 && <div class="contentButtons">{row.value.buttons.map((btn) => <Button button={btn} />)}</div>;
+		return null;
+	})}
+</div>

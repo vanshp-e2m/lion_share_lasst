@@ -1,0 +1,15 @@
+---
+// ROAR button: <a class="btn {style} {size}" target>label icon</a>
+interface Props {
+	button: { label: string; url: string; newTab: boolean; style?: string; size?: string; icon?: string; iconSvg?: string } | null | undefined;
+	class?: string;
+}
+const { button, class: extra = '' } = Astro.props;
+const show = !!(button && button.label && button.url);
+const icon = button?.iconSvg ? button.iconSvg : button?.icon ? `<i class="bi bi-${button.icon}"></i>` : '';
+---
+{show && (
+	<a href={button!.url} class={['btn', extra, button!.style, button!.size].filter(Boolean).join(' ')} target={button!.newTab ? '_blank' : '_self'} rel={button!.newTab ? 'noopener' : undefined}>
+		{button!.label} <Fragment set:html={icon} />
+	</a>
+)}

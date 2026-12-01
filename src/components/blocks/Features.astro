@@ -1,0 +1,26 @@
+---
+// Port of roar/inc/blocks/features/features.php
+import Part from './FeaturesParts.astro';
+import type { BlockOf } from '../../lib/content';
+import { cx, sectionId } from '../../lib/render';
+
+interface Props { block: BlockOf<'features'> }
+const { block: b } = Astro.props;
+const L = b.layout;
+const introLeft = b.intro.show && b.intro.position === 'Left';
+---
+<section id={sectionId(b.anchor, 'features')} class={cx('_featureBoxes', b.design, L.sectionClass)}>
+	<div class={cx('container', L.containerClass)}>
+		{introLeft ? (
+			<div class="row">
+				<div class={cx('col', L.leftColumnClass)}><Part block={b} part="intro" /></div>
+				<div class={cx('col', L.rightColumnClass)}><Part block={b} part="grid" /></div>
+			</div>
+		) : (
+			<>
+				<Part block={b} part="intro" />
+				<Part block={b} part="grid" />
+			</>
+		)}
+	</div>
+</section>

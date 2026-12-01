@@ -1,0 +1,47 @@
+---
+// Page shell: ROAR's header (type 1) + footer (type 7), and its CSS/JS.
+// v1 reuses ROAR's compiled CSS and theme.min.js (jQuery + Bootstrap) for
+// visual parity with the WordPress site.
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getSettings } from '../lib/content';
+
+interface Props {
+	title: string;
+	description?: string;
+	noindex?: boolean;
+	header?: string;
+	bodyClass?: string;
+}
+const { title, description, noindex, header = '_solid', bodyClass = '' } = Astro.props;
+const settings = await getSettings();
+const metaDescription = description || settings.tagline || '';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en-US">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		{metaDescription && <meta name="description" content={metaDescription} />}
+		{noindex && <meta name="robots" content="noindex" />}
+		<link rel="canonical" href={canonical} />
+		<meta property="og:title" content={title} />
+		{metaDescription && <meta property="og:description" content={metaDescription} />}
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="/theme/css/wp-extra.css" />
+		<link rel="stylesheet" href="/theme/css/theme-style.min.css" />
+		<link rel="stylesheet" href="/theme/css/roar-style.css" />
+	</head>
+	<body class={`wp-theme-roar ${bodyClass}`}>
+		<Header settings={settings} headerClass={header} />
+		<div class="_wrapper" data-pagefind-body>
+			<slot />
+		</div>
+		<Footer settings={settings} />
+		<script is:inline src="/theme/js/jquery.min.js"></script>
+		<script is:inline src="/theme/js/theme.min.js"></script>
+	</body>
+</html>
