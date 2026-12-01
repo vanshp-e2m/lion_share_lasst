@@ -66,7 +66,7 @@ blocks:
           style: Detailed
           text: LASST researches how legal advocacy can make advances in science and technology safer for people and the planet. Through litigation surveillance, fact research, and legal analysis, we identify risks and advocate for safer technological advancement.
           image:
-            src: public/uploads/cms/what-we-do/host-with-the-most-card (1).png
+            src: /uploads/cms/what-we-do/host-with-the-most-card (1).png
             alt: ""
           videoUrl: ""
           videoEmbed: ""
