@@ -31,11 +31,12 @@ export async function getStaticPaths() {
 	return paths;
 }
 
-type Route = { kind: 'page' | 'blog' | 'post'; key: string; pageNum?: number };
-type Props = { kind: 'page'; page: Page } | { kind: 'blog'; page: Page; posts: Post[]; pageNum: number; totalPages: number } | { kind: 'post'; post: Post };
+// Props = what getStaticPaths passes (which entry); Loaded = its content.
+type Props = { kind: 'page' | 'blog' | 'post'; key: string; pageNum?: number };
+type Loaded = { kind: 'page'; page: Page } | { kind: 'blog'; page: Page; posts: Post[]; pageNum: number; totalPages: number } | { kind: 'post'; post: Post };
 
-const route = Astro.props as Route;
-async function load(): Promise<Props> {
+const route = Astro.props;
+async function load(): Promise<Loaded> {
 	if (route.kind === 'post') {
 		const post = (await getPosts()).find((p) => p.slug === route.key);
 		if (!post) throw new Error(`Post "${route.key}" not found — was its file renamed or deleted?`);
