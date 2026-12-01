@@ -6,34 +6,50 @@ import Layout from '../layouts/Layout.astro';
 import BlockRenderer from '../components/BlockRenderer.astro';
 import BlogListing from '../components/BlogListing.astro';
 import PostArticle from '../components/PostArticle.astro';
-import { getPages, getPosts, getSettings, type Page, type Post } from '../lib/content';
+import { getPages, getPosts, getSettings, reader, type Page, type Post } from '../lib/content';
 
+// getStaticPaths only decides WHICH URL shows WHICH entry (by file slug). The
+// content itself is loaded in the page body below, so in `npm run dev` an
+// edited file shows on the next refresh instead of a cached copy.
 export async function getStaticPaths() {
 	const [pages, posts] = await Promise.all([getPages(), getPosts()]);
 	const toSlug = (path: string) => path.replace(/^\/+|\/+$/g, '') || undefined;
 	const paths = [];
-	for (const { entry: page } of pages) {
+	for (const { slug: key, entry: page } of pages) {
 		if (page.template === 'blog') {
 			const perPage = Math.max(1, page.blog.perPage || 8);
 			const totalPages = Math.max(1, Math.ceil(posts.length / perPage));
 			for (let n = 1; n <= totalPages; n++) {
 				const slug = toSlug(n === 1 ? page.path : `${page.path.replace(/\/?$/, '/')}page/${n}/`);
-				paths.push({ params: { slug }, props: { kind: 'blog' as const, page, posts: posts.slice((n - 1) * perPage, n * perPage), pageNum: n, totalPages } });
+				paths.push({ params: { slug }, props: { kind: 'blog' as const, key, pageNum: n } });
 			}
 		} else {
-			paths.push({ params: { slug: toSlug(page.path) }, props: { kind: 'page' as const, page } });
+			paths.push({ params: { slug: toSlug(page.path) }, props: { kind: 'page' as const, key } });
 		}
 	}
-	for (const post of posts) paths.push({ params: { slug: toSlug(post.url) }, props: { kind: 'post' as const, post } });
+	for (const post of posts) paths.push({ params: { slug: toSlug(post.url) }, props: { kind: 'post' as const, key: post.slug } });
 	return paths;
 }
 
-type Props =
-	| { kind: 'page'; page: Page }
-	| { kind: 'blog'; page: Page; posts: Post[]; pageNum: number; totalPages: number }
-	| { kind: 'post'; post: Post };
+type Route = { kind: 'page' | 'blog' | 'post'; key: string; pageNum?: number };
+type Props = { kind: 'page'; page: Page } | { kind: 'blog'; page: Page; posts: Post[]; pageNum: number; totalPages: number } | { kind: 'post'; post: Post };
 
-const props = Astro.props as Props;
+const route = Astro.props as Route;
+async function load(): Promise<Props> {
+	if (route.kind === 'post') {
+		const post = (await getPosts()).find((p) => p.slug === route.key);
+		if (!post) throw new Error(`Post "${route.key}" not found — was its file renamed or deleted?`);
+		return { kind: 'post', post };
+	}
+	const page = await reader.collections.pages.read(route.key);
+	if (!page) throw new Error(`Page "${route.key}" not found — was its file renamed or deleted?`);
+	if (route.kind === 'page') return { kind: 'page', page };
+	const posts = await getPosts();
+	const perPage = Math.max(1, page.blog.perPage || 8);
+	const pageNum = route.pageNum ?? 1;
+	return { kind: 'blog', page, posts: posts.slice((pageNum - 1) * perPage, pageNum * perPage), pageNum, totalPages: Math.max(1, Math.ceil(posts.length / perPage)) };
+}
+const props = await load();
 const settings = await getSettings();
 const seo = props.kind === 'post' ? props.post.seo : props.page.seo;
 const name = props.kind === 'post' ? props.post.title : props.page.title;

@@ -12,14 +12,19 @@ export type Block = Page['blocks'][number];
 export type BlockOf<K extends Block['discriminant']> = Extract<Block, { discriminant: K }>['value'];
 export type TeamMember = NonNullable<Awaited<ReturnType<typeof reader.collections.team.read>>> & { slug: string };
 
-let settingsCache: Settings | undefined;
-export async function getSettings(): Promise<Settings> {
-	if (!settingsCache) {
+// Cache reads only for `astro build` (dozens of pages share them). In
+// `astro dev` read fresh on every request, so a saved or pulled file shows on
+// the next refresh.
+const CACHE = import.meta.env.PROD;
+
+let settingsCache: Promise<Settings> | undefined;
+export function getSettings(): Promise<Settings> {
+	const load = async () => {
 		const s = await reader.singletons.settings.read();
 		if (!s) throw new Error('src/content/settings/site.yaml is missing');
-		settingsCache = s;
-	}
-	return settingsCache;
+		return s;
+	};
+	return CACHE ? (settingsCache ??= load()) : load();
 }
 
 export async function getPages() {
@@ -34,7 +39,7 @@ export async function getTeam(): Promise<TeamMember[]> {
 /** Posts newest first, with their URL (WordPress-style /YYYY/MM/DD/slug/). */
 let postsCache: Promise<Awaited<ReturnType<typeof loadPosts>>> | undefined;
 export function getPosts() {
-	return (postsCache ??= loadPosts());
+	return CACHE ? (postsCache ??= loadPosts()) : loadPosts();
 }
 
 async function loadPosts() {
