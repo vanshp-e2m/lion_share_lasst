@@ -30,7 +30,7 @@ blocks:
             text: What We *Do*
         - discriminant: paragraph
           value:
-            text: LASST researches ways to use legal advocacy to make science and technology safer for people and the planet, informs legal professionals about how they can help while inspiring them to get involved, and advocates for safety through the courts and in policy-setting institutions across government, industry and academia.
+            text: LASST research ways to use legal advocacy to make science and technology safer for people and the planet, informs legal professionals about how they can help while inspiring them to get involved, and advocates for safety through the courts and in policy-setting institutions across government, industry and academia.
         - discriminant: buttons
           value:
             buttons:
