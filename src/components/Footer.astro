@@ -1,28 +1,15 @@
 ---
-// Port of ROAR footer "type 7" (inc/footers/theme-footers.php), plus the
-// copyright-only "landing" footer from footer.php (WordPress hard-coded it for
-// the Legal Defense Fund page; here it's the page's "Footer style" field).
+// Port of ROAR footer "type 7" (inc/footers/theme-footers.php).
 import type { Settings } from '../lib/content';
 
-interface Props { settings: Settings; variant?: 'full' | 'copyright' }
-const { settings: s, variant = 'full' } = Astro.props;
+interface Props { settings: Settings }
+const { settings: s } = Astro.props;
 const copyright = (s.copyright || '')
 	.replace('{year}', String(new Date().getFullYear()))
 	.split('\n')
 	.map((l) => l.replace(/&/g, '&amp;').replace(/</g, '&lt;'))
 	.join('<br>');
 ---
-{variant === 'copyright' ? (
-<div class="_footType7 landing-footer">
-	<div class="container">
-		<footer class="py-3">
-			<div class="row _bottomRow d-flex flex-wrap justify-content-between align-items-center">
-				{copyright && <p class="col-md-6 mb-md-0 _copyright" set:html={copyright} />}
-			</div>
-		</footer>
-	</div>
-</div>
-) : (
 <div class="_footType7">
 	<div class="container">
 		<footer class="py-3">
@@ -52,5 +39,3 @@ const copyright = (s.copyright || '')
 		</footer>
 	</div>
 </div>
-
-)}

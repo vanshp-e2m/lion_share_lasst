@@ -9,13 +9,6 @@ const { page, posts, pageNum, totalPages } = Astro.props;
 const b = page.blog;
 const base = page.path.endsWith('/') ? page.path : page.path + '/';
 const href = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
-// Same window as ROAR's oes_pagination() (range 2): « first, ‹ prev, pages ±2, next ›, » last.
-const range = 2;
-const showitems = range * 2 + 1;
-const windowed = totalPages > showitems;
-const numbers = Array.from({ length: totalPages }, (_, i) => i + 1).filter((n) => !windowed || (n > pageNum - range - 1 && n < pageNum + range + 1));
-const ARROW_FIRST = 'M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z';
-const ARROW_LAST = 'M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z';
 ---
 <section class="_archive">
 	<div class="_upperBlog">
@@ -40,20 +33,10 @@ const ARROW_LAST = 'M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-
 					{totalPages > 1 && (
 						<div class="_pagination">
 							{pageNum > 1 && <div class="nav-previous"><a href={href(pageNum - 1)}><span>Prev</span></a></div>}
-							<ul class="pagination">
-								{windowed && pageNum > 2 && pageNum > range + 1 && (
-									<li class="page-item"><a class="page-link" href={href(1)} aria-label="First page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d={ARROW_FIRST} /></svg></a></li>
-								)}
-								{windowed && pageNum > 1 && <li><a class="page-link" href={href(pageNum - 1)} aria-label="Previous page">&laquo;</a></li>}
-								{numbers.map((n) => (
-									n === pageNum
-										? <li class="page-item active"><a class="page-link" aria-current="page">{n}</a></li>
-										: <li class="page-item"><a class="page-link" href={href(n)}>{n}</a></li>
+							<ul class="page-numbers">
+								{Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+									<li>{n === pageNum ? <span aria-current="page" class="page-numbers current">{n}</span> : <a class="page-numbers" href={href(n)}>{n}</a>}</li>
 								))}
-								{windowed && pageNum < totalPages && <li class="page-item"><a class="page-link" href={href(pageNum + 1)} aria-label="Next page">&raquo;</a></li>}
-								{windowed && pageNum < totalPages - 1 && pageNum + range - 1 < totalPages && (
-									<li class="page-item"><a class="page-link" href={href(totalPages)} aria-label="Last page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d={ARROW_LAST} /></svg></a></li>
-								)}
 							</ul>
 							{pageNum < totalPages && <div class="nav-next"><a href={href(pageNum + 1)}><span>Next</span></a></div>}
 						</div>

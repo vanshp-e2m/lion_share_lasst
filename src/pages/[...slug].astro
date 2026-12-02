@@ -58,7 +58,6 @@ const isHome = props.kind === 'page' && props.page.path === '/';
 const title = seo.title || (isHome ? settings.siteName : `${name} - ${settings.siteName}`);
 const description = seo.description || (props.kind === 'post' ? props.post.excerpt : '') || undefined;
 const header = props.kind === 'post' ? '_solid' : props.page.header;
-const footer = props.kind === 'post' ? 'full' : props.page.footer;
 // Same body classes WordPress/ROAR output — the theme CSS targets some of them.
 const WP_TEMPLATE = { builder: 'page-template page-template-template-builder page-template-template-builder-php', blog: 'page-template page-template-tmp-blog page-template-tmp-blog-php', default: 'page-template-default' } as const;
 const lastSegment = (p: string) => p.replace(/\/+$/, '').split('/').pop() || '';
@@ -67,7 +66,7 @@ const bodyClass =
 		? `single single-post wp-singular ${props.post.slug}`
 		: `${isHome ? 'home ' : ''}wp-singular ${WP_TEMPLATE[props.page.template]} page ${isHome ? '' : lastSegment(props.page.path)}`;
 ---
-<Layout title={title} description={description} noindex={seo.noindex} header={header} footer={footer} bodyClass={bodyClass}>
+<Layout title={title} description={description} noindex={seo.noindex} header={header} bodyClass={bodyClass}>
 	{props.kind === 'post' && <PostArticle post={props.post} />}
 	{props.kind === 'blog' && (
 		<>

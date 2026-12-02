@@ -2,7 +2,6 @@
 // editor (/keystatic) and the Astro build (which reads content through
 // Keystatic's reader, so every file is validated against this schema).
 import { collection, config, fields, singleton } from '@keystatic/core';
-import { wrapper } from '@keystatic/core/content-components';
 import { pageBlocks } from './src/keystatic/blocks';
 import { columns, image, richText } from './src/keystatic/fields';
 
@@ -74,11 +73,6 @@ export default config({
 					options: [{ value: '_solid', label: 'Solid' }, { value: '_transparent', label: 'Transparent (over the hero)' }],
 					defaultValue: '_solid',
 				}),
-				footer: fields.select({
-					label: 'Footer style',
-					options: [{ value: 'full', label: 'Full (logo, menus, copyright)' }, { value: 'copyright', label: 'Copyright only (landing page)' }],
-					defaultValue: 'full',
-				}),
 				blog: fields.object(
 					{
 						subheading: fields.text({ label: 'Sub-heading' }),
@@ -113,24 +107,6 @@ export default config({
 					label: 'Content',
 					extension: 'mdoc',
 					options: { image: { directory: 'public/uploads/cms', publicPath: '/uploads/cms/' } },
-					components: {
-						// WordPress's "increase indent" button (padding-left 40px per level).
-						indent: wrapper({
-							label: 'Indent',
-							description: 'Indent the paragraphs inside, e.g. for quoted text.',
-							schema: {
-								level: fields.select({
-									label: 'Indent',
-									options: [
-										{ label: '1 step (40px)', value: '1' },
-										{ label: '2 steps (80px)', value: '2' },
-										{ label: '3 steps (120px)', value: '3' },
-									],
-									defaultValue: '1',
-								}),
-							},
-						}),
-					},
 				}),
 			},
 		}),

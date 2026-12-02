@@ -53,9 +53,6 @@ Copy the shape of an existing block of the same type when adding one.
 - **Buttons/links**: `{ label, url, newTab, style, size }`. Internal links are
   paths like `/contact-us/`; leave `style`/`size` as on similar buttons.
 - Use YAML block scalars (`|-`) for multi-line text.
-- **Indented paragraphs** in post bodies (e.g. quoted text): wrap them in
-  `{% indent level="1" %}` … `{% /indent %}` (level 1–3 = 40/80/120px), with a
-  blank line after the opening tag and before the closing one.
 
 ## Images and files
 - **Image fields** (`image: { src, alt }`, team `photo`, settings logos) must be
@@ -69,7 +66,7 @@ Copy the shape of an existing block of the same type when adding one.
 
 ## Posts
 Frontmatter fields: `title`, `date` (`YYYY-MM-DDTHH:mm`), `excerpt` (optional;
-auto-generated from the first 20 words if empty), `image`, `externalLink`
+auto-generated from the first 55 words if empty), `image`, `externalLink`
 (cards link there instead), `categories`, `author`, `seo`. Body = Markdown.
 The file name is the slug and, with the date, the URL — don't rename existing
 posts (it breaks links); add a redirect if you must.
