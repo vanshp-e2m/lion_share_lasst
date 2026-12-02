@@ -3,6 +3,7 @@ path: /ai-safety-whistleblower-legal-defense-fund/
 template: builder
 hideTitle: false
 header: _solid
+footer: copyright
 blog:
   subheading: ""
   heading: ""
@@ -263,9 +264,9 @@ blocks:
         - heading: Full Program Documentation
           subheading: ""
           body: |-
-            # LASST AI Safety Whistleblower Legal Defense Fund
+            # **LASST AI Safety Whistleblower Legal Defense Fund**
 
-            ## Mission Statement
+            ## **Mission Statement**
 
             The LASST AI Safety Whistleblower Legal Defense Fund supports individuals who expose dangerous, harmful, illegal or unethical practices in the design, development, and deployment of artificial intelligence systems. Through financial assistance for legal expenses, the Fund removes barriers that might otherwise deter whistleblowers focused on ensuring AI systems and their developers serve the public interest and promote human flourishing. 
 
@@ -273,9 +274,9 @@ blocks:
 
             The Fund is a program of Legal Advocates for Safe Science and Technology, furthering its mission to use legal advocacy to make advances in science and technology safer for people and the planet.
 
-            ## Program Overview
+            ## **Program Overview**
 
-            ### Core Services
+            ### **Core Services**
 
             1.  **Financial Assistance for Legal Expenses**
 
@@ -287,7 +288,7 @@ blocks:
             -   Subpoenas or other discovery processes, regardless of source or form 
             -   Technical consultants and other nonlegal experts where appropriate and related to legal services
 
-            ### Scope of Coverage
+            ### **Scope of Coverage**
 
             The Fund assists both whistleblowers who expose concerns related to AI and also their supporters, with particular priority given to disclosures involving safety concerns associated with frontier systems. Areas of coverage include:
 
@@ -299,37 +300,37 @@ blocks:
 
             The Fund can assist even when concerning practices may not clearly violate existing laws, recognizing that current regulations may not adequately address emerging AI risks. 
 
-            ## Eligible Participants
+            ## **Eligible Participants**
 
-            ### Whistleblowers
+            ### **Whistleblowers**
 
             To be eligible for assistance, Whistleblowers must have legally acquired access to or direct personal knowledge of nonpublic information bearing on issues within the Fund’s Scope of Coverage and must be acting in good faith with the primary purpose of protecting the public interest, rather than for personal gain. A Whistleblower must either have (1) disclosed or be seriously considering disclosing such information or (2) be seriously considering pursuing impact litigation designed to advance AI safety and accountability on the basis of such information.
 
-            ### Whistleblower Supporters
+            ### **Whistleblower Supporters**
 
             The Fund may provide limited assistance to third parties who face legal challenges due to their support of a Whistleblower. This may include, for example, family members facing legal threats, colleagues who corroborate disclosures, journalists covering whistleblower revelations, or attorneys who provided initial consultation to whistleblowers. Supporters must demonstrate that their legal needs directly arise from their connection to the whistleblowing activity. Supporters’ interests must be aligned with the interests of the supported Whistleblower. In the event a conflict of interest arises between the Whistleblower and a Supporter, the Fund will cease support of the Supporter.
 
-            ### Discretionary Coverage Decisions
+            ### **Discretionary Coverage Decisions**
 
             The Fund reserves the right to decline assistance to any applicant, even those who meet the eligibility criteria described above, based on factors including but not limited to resource limitations, strategic considerations, case complexity, and alignment with the Fund's mission and priorities. Meeting the eligibility requirements does not guarantee that assistance will be provided.
 
-            ## Financial Assistance for Legal Expenses
+            ## **Financial Assistance for Legal Expenses**
 
-            ### Legal Expense Grants
+            ### **Legal Expense Grants**
 
             The Fund provides grants to defray certain covered expenses (defined below) for Whistleblowers and Whistleblower Supporters. 
 
-            ### Grant Amounts and Approval Process
+            ### **Grant Amounts and Approval Process**
 
             The Fund’s staff is responsible for evaluating and awarding funding. Certain funding may also require approval by LASST’s Board of Directors before being awarded.
 
-            ### Grant Evaluation Criteria
+            ### **Grant Evaluation Criteria**
 
             Support for Whistleblowers will be assessed based on the reasonableness of the expenses being covered and the impact of the funding on the Fund’s mission. While financial need may be considered among other factors when evaluating funding to cover expenses for Whistleblowers, no showing of need is required. The purpose of the Fund is to reduce barriers to good faith AI safety whistleblowing, even by those who might otherwise be able to afford to cover their own legal expenses.
 
             Support for Whistleblower Supporters will be assessed by evaluating need in addition to reasonableness and impact on the Fund’s and LASST’s missions.
 
-            ### Information Required for Funding Evaluation
+            ### **Information Required for Funding Evaluation**
 
             The information applicants must submit will depend on the circumstances, but may include:
 
@@ -343,7 +344,7 @@ blocks:
 
             **Evidence of Financial Need**, where applicable (see Grant Evaluation Criteria section above).
 
-            ### Covered Expenses
+            ### **Covered Expenses**
 
             1.  Attorney fees and related costs
             2.  Court costs, including, e.g., filing fees
@@ -356,7 +357,7 @@ blocks:
 
             All covered expenses must be reasonable under the circumstances.
 
-            ### Funding Conditions
+            ### **Funding Conditions**
 
             Any funding provided prior to expenses being incurred will be provided on the following conditions:
 
@@ -367,7 +368,7 @@ blocks:
             5.  Recipients must cooperate with reasonable requests for information 
             6.  Public discussion of the Fund's assistance requires prior written consent
 
-            ### Funding Disbursement Methods
+            ### **Funding Disbursement Methods**
 
             The Fund may provide financial assistance through flexible disbursement arrangements tailored to each client's circumstances:
 
@@ -387,7 +388,7 @@ blocks:
 
             **Funding Conditions Apply to All Methods** Regardless of disbursement method, all funding remains subject to the Fund's standard conditions, including requirements for periodic reporting, return of unused funds, and restriction of use to approved expenses.
 
-            ## Fee Awards and Damages
+            ## **Fee Awards and Damages**
 
             **Attorney Fee Award Recovery** If a court or administrative body orders an opposing party to pay attorney fees under applicable fee-shifting statutes or contractual provisions, and those fees are based on legal services funded by the Fund, the fee award must be used to reimburse the Fund's expenditures on the case.
 
@@ -395,53 +396,53 @@ blocks:
 
             **Client Considerations** All clients must acknowledge this fee awards and damages policy in writing before the Fund provides assistance for expenses that might result in a fee award or damages. The Fund will provide a clear accounting of all expenditures subject to potential reimbursement. 
 
-            ## Confidentiality and Privacy
+            ## **Confidentiality and Privacy**
 
             The Fund will not publicly disclose the identity of any funding recipient without explicit written consent, except if:
 
             1.  Compelled by a final, non-appealable court order.
 
-            ### Public Communications
+            ### **Public Communications**
 
             The Fund may publish general statistics about its activities and impact in aggregate form. Case studies or success stories will only be shared with explicit written consent from the individuals involved. All identifying information will be removed from any public communications unless the Fund is specifically authorized to disclose the information.
 
-            ## Disclaimers
+            ## **Disclaimers**
 
-            ### Attorney-Client Relationship
+            ### **Attorney-Client Relationship**
 
             Submitting an application or contacting the Fund does not create an attorney-client relationship. 
 
-            ### Statutes of Limitations
+            ### **Statutes of Limitations**
 
             Potential funding applicants remain solely responsible for meeting all legal deadlines, including statutes of limitations for potential claims. Contacting the Fund does not pause or extend these deadlines. Potential funding applicants with urgent deadlines should seek immediate legal counsel while their application is under review.
 
-            ### No Guarantee of Assistance
+            ### **No Guarantee of Assistance**
 
             The Fund cannot and does not guarantee assistance to anyone. Limited resources require careful case selection based on the criteria outlined above. A decision not to provide assistance is not a judgment on the legal merits of a case.
 
-            ### No Guarantee of Results
+            ### **No Guarantee of Results**
 
             The Fund cannot and does not guarantee the outcome of any legal matter or proceeding. Funding does not ensure a favorable result, and past successes do not predict future outcomes. Each case depends on its unique facts and circumstances, and litigation inherently involves uncertainty and risk.
 
-            ### LASST Public Advocacy Work
+            ### **LASST Public Advocacy Work**
 
             LASST does public advocacy work in addition to the other services it provides, like those provided through the Fund. LASST has a policy designed to separate its funding work from its public advocacy work and will not use any information from a funding applicant client in public advocacy work without the funding applicant’s express written consent.
 
-            ### Third-Party Service Providers
+            ### **Third-Party Service Providers**
 
             When LASST provides referrals or recommendations to third-party attorneys, law firms, or legal or other support organizations, such referrals are provided solely to assist funding applicants in locating additional support. LASST does not guarantee or assume any responsibility for the professional competence, conduct, performance, or results achieved by any third-party service providers to whom referrals are made. The decision to retain any third party service provider rests solely with the individual seeking representation, and LASST disclaims all liability for any damages, losses, or adverse outcomes that may arise from the conduct or representation provided by any referred third-party service provider. Individuals are encouraged to independently verify the credentials, experience, and suitability of any referred service provider before engaging their services.
 
-            ### Tax Treatment of Funding and Assistance
+            ### **Tax Treatment of Funding and Assistance**
 
             The Fund does not provide tax advice regarding the treatment of grants, financial assistance, or other benefits provided to recipients. The tax consequences of receiving assistance from the Fund may vary depending on individual circumstances, the nature of the assistance provided, applicable tax laws, and other factors. Recipients are strongly advised to consult with their own qualified tax professionals regarding the potential federal, state, and local tax implications of any assistance received from the Fund. The Fund disclaims all responsibility for any tax consequences, penalties, or liabilities that may arise from a recipient's treatment of Fund assistance for tax purposes.
 
-            ## Contacting the Fund
+            ## **Contacting the Fund**
 
-            ### How to contact the Fund
+            ### **How to contact the Fund**
 
             Please [contact us](mailto:AISWLDF@protonmail.com) for an initial consultation before sharing detailed information.  
 
-            ### Special considerations
+            ### **Special considerations**
 
             If you believe there is an imminent danger to public safety, contact appropriate emergency services first. Do not share potentially classified government information or any material that it may be illegal or a crime to possess or share.
 

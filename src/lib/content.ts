@@ -49,14 +49,15 @@ async function loadPosts() {
 			...e.entry,
 			slug: e.slug,
 			url: postUrl(e.slug, e.entry.date),
-			// Like WordPress's the_excerpt(): the manual excerpt, else the first 55 words.
+			// Like WordPress's the_excerpt(): the manual excerpt, else the first 20 words
+			// (ROAR sets excerpt_length to 20).
 			excerpt: e.entry.excerpt || autoExcerpt(markdoc(await e.entry.content())),
 		})),
 	);
 	return posts.sort((a, b) => String(b.date).localeCompare(String(a.date)));
 }
 
-function autoExcerpt(html: string, words = 55) {
+function autoExcerpt(html: string, words = 20) {
 	const text = html.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, (m) => ({ '&amp;': '&', '&quot;': '"', '&#39;': "'", '&lt;': '<', '&gt;': '>' })[m] ?? ' ').replace(/\s+/g, ' ').trim();
 	const list = text.split(' ');
 	return list.length > words ? `${list.slice(0, words).join(' ')} […]` : text;

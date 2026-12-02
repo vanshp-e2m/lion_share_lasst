@@ -47,7 +47,7 @@ blocks:
             size: btn-normal
             icon: ""
             iconSvg: ""
-          columnClass: ""
+          columnClass: has-small-font-size
       perRow:
         mobile: "1"
         tablet: "1"

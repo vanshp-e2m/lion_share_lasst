@@ -60,7 +60,7 @@ blocks:
             iconSvg: ""
           columnClass: ""
         - text: |-
-            ## Requests and results:
+            ## **Requests and results:**
 
             -   [The Intercept v. DOD AI Contracts FOIA](/transparency/dod-ai-contracts/)
           button:
@@ -89,7 +89,7 @@ blocks:
       headingLevel: h1
       columns:
         - text: |-
-            ## AI Chip 15% Export Fee Public Document Requests
+            ## **AI Chip 15% Export Fee Public Document Requests**
 
             On August 11, 2025, President Donald Trump announced the US government’s plan allowing NVIDIA and AMD to sell certain AI chips to China, but requiring them to pay the U.S. government a 15% fee on those sales.
 
@@ -104,7 +104,7 @@ blocks:
             iconSvg: ""
           columnClass: ""
         - text: |-
-            ## Requests and results:
+            ## **Requests and results:**
 
             -   [Request to Office of the Inspector General (OIG)](/uploads/files/2026-01-OIG-FOIA.pdf)
                 -   [Response](/uploads/files/2026-01-2025_09_25-OIG-Response-Letter_SIGNED.pdf "https://drive.google.com/file/d/1ejepx7ucv4zbdwpijcyr5jmobjsxb6v9/view?usp=sharing"): no records in response to FOIA request
@@ -138,7 +138,7 @@ blocks:
       headingLevel: h1
       columns:
         - text: |-
-            ## David Sacks SGE Public Document Request
+            ## **David Sacks SGE Public Document Request**
 
             Venture capitalist David Sacks has been serving as an advisor to President Trump on AI issues under a “special government employee” designation since the beginning of the Trump administration while holding significant tech investments himself. SGE’s are meant to work 130 days or fewer in a 365-day period. LASST submitted FOIA requests for time sheets and other documentation to determine whether Sacks is complying with this 130-day limit.
           button:
@@ -151,7 +151,7 @@ blocks:
             iconSvg: ""
           columnClass: ""
         - text: |-
-            ## Requests and results:
+            ## **Requests and results:**
 
             -   [Request to Office of Science and Technology Policy](/uploads/files/2026-01-2025-08-08-Draft-David-Sacks-FOIA-Request-1.pdf)
                 -   [Response](/uploads/files/2026-01-2025.9.9-25-204_Final-Letter_Request-re-D-Sacks_ex-.pdf): no records in response to FOIA request

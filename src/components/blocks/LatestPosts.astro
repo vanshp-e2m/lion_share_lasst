@@ -28,7 +28,7 @@ const hasIntro = !!b.heading;
 				<div class={`col col-${hasIntro ? 8 : 12}`}>
 					<div class="_blogHolder">
 						<div class={cx('row', rowCols(b.perRow))}>
-							{posts.map((p) => <PostCard post={p} />)}
+							{posts.map((p) => <PostCard post={p} useExternalLink />)}
 						</div>
 						{b.button.label && b.button.url && (
 							<div class="_mobButton"><Button button={b.button} /></div>

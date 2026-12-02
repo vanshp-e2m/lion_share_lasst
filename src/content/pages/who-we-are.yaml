@@ -1,25 +1,8 @@
 title: Who We Are
 path: /who-we-are/
-template: builder
-hideTitle: false
-header: _transparent
-blog:
-  subheading: ""
-  heading: ""
-  text: ""
-  perPage: 8
-  perRow:
-    mobile: "1"
-    tablet: ""
-    laptop: ""
-    desktop: ""
-  backgroundImage:
-    src: null
-    alt: ""
 blocks:
   - discriminant: hero
     value:
-      anchor: ""
       design:
         - about-hero
       width: container
@@ -29,224 +12,210 @@ blocks:
             level: h1
             text: Meet the *Team*
         - discriminant: paragraph
-          value:
-            text: ""
+          value: {}
       media:
         position: background
         type: image
         image:
-          src: /uploads/cms/who-we-are/2024-11-Hero-header-section-1400x650.png
-          alt: ""
-        videoUrl: ""
-        videoEmbed: ""
+          alt: ' '
         overlay: _darkOL
   - discriminant: features
     value:
-      anchor: ""
       design: about-features
       intro:
         show: true
         position: Top
         caption: Our Values
         heading: Guiding Safe Innovation
-        text: Balancing Progress with Responsibility to Protect People and the Planet
-        icon: ""
-        iconSvg: ""
+        text: >-
+          Balancing Progress with Responsibility to Protect People and the
+          Planet
         button:
-          label: ""
-          url: ""
           newTab: false
           style: btn-primary
           size: btn-normal
-          icon: ""
-          iconSvg: ""
       items:
-        - icon: ""
-          iconSvg: |-
-            <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        - iconSvg: >-
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+
             <rect x="4" y="4" width="48" height="48" rx="24" fill="#F4B000"/>
-            <rect x="4" y="4" width="48" height="48" rx="24" stroke="#FBE5AA" stroke-width="8"/>
-            <path d="M28 38C28 38 36 34 36 28V21L28 18L20 21V28C20 34 28 38 28 38Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <rect x="4" y="4" width="48" height="48" rx="24" stroke="#FBE5AA"
+            stroke-width="8"/>
+
+            <path d="M28 38C28 38 36 34 36 28V21L28 18L20 21V28C20 34 28 38 28
+            38Z" stroke="black" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round"/>
+
             </svg>
           iconPosition: top
           heading: Pro-Science, Pro-Technology, Pro-Safety
-          text: LASST believes in the transformative power of science and technology to improve lives. While advances in science and technology bring incredible benefits, we must ensure they are developed safely and deployed responsibly.
+          text: >-
+            LASST believes in the transformative power of science and technology
+            to improve lives. While advances in science and technology bring
+            incredible benefits, we must ensure they are developed safely and
+            deployed responsibly.
           button:
-            label: ""
-            url: ""
             newTab: false
             style: btn-primary
             size: btn-normal
-            icon: ""
-            iconSvg: ""
-        - icon: ""
-          iconSvg: |-
-            <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        - iconSvg: >-
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+
             <rect x="4" y="4" width="48" height="48" rx="24" fill="#F4B000"/>
-            <rect x="4" y="4" width="48" height="48" rx="24" stroke="#FBE5AA" stroke-width="8"/>
-            <path d="M28 38C28 38 36 34 36 28V21L28 18L20 21V28C20 34 28 38 28 38Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <rect x="4" y="4" width="48" height="48" rx="24" stroke="#FBE5AA"
+            stroke-width="8"/>
+
+            <path d="M28 38C28 38 36 34 36 28V21L28 18L20 21V28C20 34 28 38 28
+            38Z" stroke="black" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round"/>
+
             </svg>
           iconPosition: top
           heading: Balancing Innovation and Risk
-          text: The need to balance the undeniable positive potential for rapidly-advancing technologies like generative AI and gene synthesis against the potential for misaligned systems, accidents, or misuse by malign actors to cause catastrophic harm has become one of the most important projects of our generation.
+          text: >-
+            The need to balance the undeniable positive potential for
+            rapidly-advancing technologies like generative AI and gene synthesis
+            against the potential for misaligned systems, accidents, or misuse
+            by malign actors to cause catastrophic harm has become one of the
+            most important projects of our generation.
           button:
-            label: ""
-            url: ""
             newTab: false
             style: btn-primary
             size: btn-normal
-            icon: ""
-            iconSvg: ""
-        - icon: ""
-          iconSvg: |-
-            <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        - iconSvg: >-
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+
             <rect x="4" y="4" width="48" height="48" rx="24" fill="#F4B000"/>
-            <rect x="4" y="4" width="48" height="48" rx="24" stroke="#FBE5AA" stroke-width="8"/>
-            <path d="M28 38C28 38 36 34 36 28V21L28 18L20 21V28C20 34 28 38 28 38Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <rect x="4" y="4" width="48" height="48" rx="24" stroke="#FBE5AA"
+            stroke-width="8"/>
+
+            <path d="M28 38C28 38 36 34 36 28V21L28 18L20 21V28C20 34 28 38 28
+            38Z" stroke="black" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round"/>
+
             </svg>
           iconPosition: top
           heading: Legal Advocacy for Safer Progress
-          text: LASST adds legal advocacy to the toolkit of those seeking to ensure advances in science and technology benefit people and the planet through direct advocacy and by encouraging and empowering legal professionals to get involved.
+          text: >-
+            LASST adds legal advocacy to the toolkit of those seeking to ensure
+            advances in science and technology benefit people and the planet
+            through direct advocacy and by encouraging and empowering legal
+            professionals to get involved.
           button:
-            label: ""
-            url: ""
             newTab: false
             style: btn-primary
             size: btn-normal
-            icon: ""
-            iconSvg: ""
       perRow:
-        mobile: "1"
-        tablet: "1"
-        laptop: "1"
-        desktop: "3"
+        mobile: '1'
+        tablet: '1'
+        laptop: '1'
+        desktop: '3'
       layout:
         sectionClass: features-block bg-blue
-        containerClass: ""
-        leftColumnClass: ""
-        rightColumnClass: ""
   - discriminant: team
     value:
-      anchor: ""
       heading: Staff
-      text: ""
       source: group
       group: staff
       people: []
       limit: 0
       perRow:
-        mobile: "1"
-        tablet: "1"
-        laptop: "1"
-        desktop: "3"
+        mobile: '1'
+        tablet: '1'
+        laptop: '1'
+        desktop: '3'
       layout:
         sectionClass: staff-section
         container: container
-        containerClass: ""
-        rowClass: ""
   - discriminant: team
     value:
-      anchor: ""
       heading: Board of Directors
-      text: ""
       source: group
       group: board-members
       people: []
       limit: 0
       perRow:
-        mobile: "1"
-        tablet: "1"
-        laptop: "1"
-        desktop: "3"
+        mobile: '1'
+        tablet: '1'
+        laptop: '1'
+        desktop: '3'
       layout:
         sectionClass: board-member-section
         container: container
-        containerClass: ""
-        rowClass: ""
   - discriminant: features
     value:
-      anchor: ""
       design: get-involved
       intro:
         show: true
         position: Top
-        caption: ""
         heading: Transparency
-        text: As part of LASST’s commitment to transparency and accountability, we make our annual IRS Form 990 filings and financial statements publicly available.
-        icon: ""
-        iconSvg: ""
+        text: >-
+          As part of LASST’s commitment to transparency and accountability, we
+          make our annual IRS Form 990 filings and financial statements publicly
+          available.
         button:
-          label: ""
-          url: ""
           newTab: false
           style: btn-primary
           size: btn-normal
-          icon: ""
-          iconSvg: ""
       items:
-        - icon: ""
-          iconSvg: ""
-          iconPosition: top
+        - iconPosition: top
           heading: Form 1023
-          text: ""
           button:
             label: View Here
             url: /uploads/files/2025-12-Form-1023.pdf
             newTab: true
             style: btn-primary
             size: btn-normal
-            icon: ""
-            iconSvg: ""
-        - icon: ""
-          iconSvg: ""
-          iconPosition: top
+        - iconPosition: top
           heading: Articles of Incorporation
-          text: ""
           button:
             label: View Here
             url: /uploads/files/2025-12-Articles-of-Incorporation.pdf
             newTab: true
             style: btn-primary
             size: btn-normal
-            icon: ""
-            iconSvg: ""
-        - icon: ""
-          iconSvg: ""
-          iconPosition: top
+        - iconPosition: top
           heading: Bylaws
-          text: ""
           button:
             label: View Here
             url: /uploads/files/2025-12-Bylaws.pdf
             newTab: true
             style: btn-primary
             size: btn-normal
-            icon: ""
-            iconSvg: ""
-        - icon: ""
-          iconSvg: ""
-          iconPosition: top
+        - iconPosition: top
           heading: 2024 990
-          text: ""
           button:
             label: View Here
             url: /uploads/files/2025-12-2024-990-Public-Disclosure-Copy.pdf
             newTab: true
             style: btn-primary
             size: btn-normal
-            icon: ""
-            iconSvg: ""
       perRow:
-        mobile: "1"
-        tablet: "1"
-        laptop: "2"
-        desktop: "3"
-      layout:
-        sectionClass: ""
-        containerClass: ""
-        leftColumnClass: ""
-        rightColumnClass: ""
+        mobile: '1'
+        tablet: '1'
+        laptop: '2'
+        desktop: '3'
+      layout: {}
+template: builder
+hideTitle: false
+header: _transparent
+footer: full
+blog:
+  perPage: 8
+  perRow:
+    mobile: '1'
+    tablet: ''
+    laptop: ''
+    desktop: ''
+  backgroundImage: {}
 seo:
-  title: ""
-  description: Learn who LASST is, our mission, and our work advancing AI safety, technology policy, government transparency, and public accountability.
+  description: >-
+    Learn who LASST is, our mission, and our work advancing AI safety,
+    technology policy, government transparency, and public accountability.
   noindex: false
