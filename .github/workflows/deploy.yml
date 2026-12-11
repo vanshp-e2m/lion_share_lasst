@@ -1,0 +1,93 @@
+# Builds the site and uploads it to the company web server on every push to
+# main — so an edit committed on GitHub goes live by itself (~1–2 minutes).
+#
+# OFF until you switch it on: it only runs when the repository variable
+# DEPLOY_ENABLED is "true". Setup (once): see DEPLOY.md, section 3.
+#
+# Repository secrets used:
+#   DEPLOY_HOST         server hostname or IP
+#   DEPLOY_USER         SSH user that can write to DEPLOY_PATH
+#   DEPLOY_SSH_KEY      that user's private key (whole file, incl. BEGIN/END lines)
+#   DEPLOY_PATH         web root, e.g. /var/www/lasst (must match nginx `root`)
+#   DEPLOY_PORT         optional, SSH port (default 22)
+#   DEPLOY_KNOWN_HOSTS  optional, output of `ssh-keyscan <host>` (recommended)
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; a newer push waits for the running one to finish.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Also validates every content file: a broken edit fails here and the
+      # live site keeps the last good version.
+      - run: npm run build
+
+      - name: Check deploy settings
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          for v in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_PATH; do
+            if [ -z "${!v}" ]; then echo "::error::Missing repository secret $v"; exit 1; fi
+          done
+          # The upload deletes files on the server that are not in the build,
+          # so refuse anything that is not a specific folder.
+          case "$DEPLOY_PATH" in
+            /*/*) ;;
+            *) echo "::error::DEPLOY_PATH must be an absolute folder at least two levels deep (e.g. /var/www/lasst), got '$DEPLOY_PATH'"; exit 1 ;;
+          esac
+          test -f dist/index.html || { echo "::error::Build output dist/index.html missing"; exit 1; }
+
+      - name: Set up SSH
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if [ -n "$DEPLOY_KNOWN_HOSTS" ]; then
+            printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            ssh-keyscan -p "$DEPLOY_PORT" "$DEPLOY_HOST" > ~/.ssh/known_hosts
+          fi
+
+      - name: Upload site
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+        run: |
+          # --delay-updates swaps files in at the end, so visitors never see a
+          # half-uploaded site. --delete removes pages that no longer exist.
+          rsync -rlz --checksum --delete --delay-updates \
+            -e "ssh -i ~/.ssh/deploy_key -p $DEPLOY_PORT" \
+            dist/ "$DEPLOY_USER@$DEPLOY_HOST:${DEPLOY_PATH%/}/"
+
+      - name: Clean up key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
